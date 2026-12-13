@@ -8,11 +8,11 @@ import Foundation
 enum SignGuide {
     /// 有直达签到页 deep link 的平台（点击即落到签到页，无需指路）。
     /// scheme 来自公开抓包库，均为官方活动页结构；若个别活动下线，openApp 会自动降级网页。
+    // v1.1.27：只保留实测能直达签到页、或有权威依据的平台；
+    // 实测落到主页/会员页/空页/无签到依据的已下线。
     static let directIDs: Set<String> = [
-        "jd", "smzdm", "taobao", "alipay", "pdd", "eleme", "weibo",
-        "iqiyi", "youku", "tencentvideo", "gaode", "unionpay", "jdjr", "ccblife", "ccb",
-        "dewu", "ximalaya", "icbc", "cmb", "aliyundrive", "miyoushe",
-        "baidupanet", "ucbrowser", "kuaishou", "baidumap", "fliggy", "cainiao"
+        "jd", "smzdm", "taobao", "pdd", "youku", "baidumap", "cainiao",
+        "aliyundrive", "miyoushe", "ccb", "cmb", "icbc", "ximalaya", "ccblife"
     ]
 
     static func isDirect(_ p: SignPlatform) -> Bool { directIDs.contains(p.id) }

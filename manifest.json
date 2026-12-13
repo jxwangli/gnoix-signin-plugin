@@ -1,11 +1,11 @@
 {
   "id": "signin",
   "name": "签到清单",
-  "version": "1.1.26",
+  "version": "1.1.27",
   "apiVersion": 1,
   "entryClass": "GnoixSignInPlugin",
   "binaryPath": "SignInPlugin.framework/SignInPlugin",
   "author": "轻简签到 · 本地清单 + 接力唤起，不碰账号密码",
-  "details": "签到清单插件：27个常用平台，点「去签到」唤起对应App并尽量落到签到页。v1.1.26 修复升级后链接不下发：已修正的直达链接现在会真正覆盖到本机，不再停留在旧首页地址；手动改过的链接保留。勾选管理、每日自动重置。落地以各App实际为准，仅做跳转，不代签、不碰账号密码。",
+  "details": "签到清单插件：14个平台，点「去签到」唤起对应App直达签到页。已剔除实测只到主页/会员页/空页的平台，只留H5实测为签到页、或京东/建行有真机实测依据、或带明确签到功能码的App跳转。落地以各App实际为准，仅做跳转，不代签、不碰账号密码。",
   "updateURL": "https://api.github.com/repos/jxwangli/gnoix-signin-plugin/releases/latest"
 }

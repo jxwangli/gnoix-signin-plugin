@@ -41,47 +41,21 @@ enum BuiltinPlatforms {
         // 否则与外层 tbopen 的 ? 冲突导致淘宝解析错乱、打不开签到页。
         SignPlatform(id:"taobao", name:"淘宝", emoji:"🛍️", colorHex:"FFF0E0",
                      scheme:"taobao://m.taobao.com/tbopen/index.html?h5Url=https%3A%2F%2Fpages.tmall.com%2Fwow%2Fz%2Ftmtjb%2Ftown%2Fhome%3FdisableNav%3DYES", web:"https://pages.tmall.com/wow/z/tmtjb/town/home?disableNav=YES", desc:"淘金币签到"),
-        SignPlatform(id:"alipay", name:"支付宝", emoji:"💰", colorHex:"E4F2FF",
-                     scheme:"alipays://platformapi/startapp?appId=68687805&url=https://render.alipay.com/p/yuyan/180020380000000023/point-sign-in.html", web:"https://www.alipay.com/", desc:"会员签到"),
         SignPlatform(id:"pdd", name:"拼多多", emoji:"📦", colorHex:"FFEAEA",
                      scheme:"pinduoduo://com.xunmeng.pinduoduo/https://mobile.yangkeduo.com/pythagoras_ctc_ca.html", web:"https://mobile.yangkeduo.com/", desc:"每日签到"),
-        SignPlatform(id:"eleme", name:"饿了么", emoji:"🛵", colorHex:"E6F0FF",
-                     scheme:"eleme://web?action=ali.open.nav&module=h5&packageName=me.ele&fastmode=1&url=https://air.tb.ele.me/app/conch-page/svip-grade-home/home%3Fpha%3Dtrue", web:"https://h5.ele.me/", desc:"会员签到"),
-        SignPlatform(id:"weibo", name:"微博", emoji:"📱", colorHex:"FFE9EC",
-                     scheme:"sinaweibo://browser?back_me_refresh=1&url=https://m.weibo.cn/c/checkin%3Fhash%3Dsign", web:"https://weibo.com/", desc:"签到打卡"),
-        SignPlatform(id:"kuaishou", name:"快手", emoji:"🎬", colorHex:"FFF1E6",
-                     scheme:"kwai://webview?url=https://encourage.kuaishou.com/kwai/task?layoutType=4%26source=unionSignInCalendar", web:"https://www.kuaishou.com/", desc:"签到看直播"),
-        SignPlatform(id:"iqiyi", name:"爱奇艺", emoji:"🎞️", colorHex:"E6F7E9",
-                     scheme:"iqiyi://mobile/webview?url=https://vip.iqiyi.com/pcw_task.html", web:"https://www.iqiyi.com/", desc:"VIP签到"),
         SignPlatform(id:"youku", name:"优酷", emoji:"🎥", colorHex:"E9EFFA",
                      scheme:"youku://weex/?wh_weex=true&action=weex&url=https://market.m.taobao.com/app/ykvip-weex-page/yk-time-coin-rax/home", web:"https://www.youku.com/", desc:"每日签到"),
-        SignPlatform(id:"tencentvideo", name:"腾讯视频", emoji:"📽️", colorHex:"FFF4E0",
-                     scheme:"tenvideo2://?action=10&openurl=https://film.video.qq.com/x/grade/?ptag=Vgrade.share", web:"https://v.qq.com/", desc:"VIP签到"),
-        SignPlatform(id:"gaode", name:"高德地图", emoji:"🗺️", colorHex:"E4F2FF",
-                     scheme:"amapuri://webview/amaponline?url=https://dache.amap.com/common/amap%3FbizVersion%3D060205%23/welfare/welfare-center", web:"https://www.amap.com/", desc:"签到领积分"),
-        SignPlatform(id:"fliggy", name:"飞猪", emoji:"✈️", colorHex:"FFF0E6",
-                     scheme:"taobaotravel://smartbanner?params={%22naviType%22:0}", web:"https://www.fliggy.com/", desc:"会员签到"),
         SignPlatform(id:"cmb", name:"招商银行", emoji:"🏦", colorHex:"FFE9E9",
                      scheme:"cmbmobilebank://cmbls/functionjump?action=gocorpno&corpno=281957", web:"https://www.cmbchina.com/", desc:"App内签到领积分"),
         SignPlatform(id:"icbc", name:"工商银行", emoji:"🏦", colorHex:"FFECEC",
                      scheme:"com.icbc.iphoneclient://startType=PORTALINJECT&menuId=taskCenter", web:"https://www.icbc.com.cn/", desc:"App内签到"),
-        SignPlatform(id:"unionpay", name:"云闪付", emoji:"💳", colorHex:"FFE8E8",
-                     scheme:"upwallet://applet?toLink=https://cloudvip.95516.com/?type=gainPoint&activeId=0", web:"https://www.unionpay.com/", desc:"签到领红包"),
-        SignPlatform(id:"jdjr", name:"京东金融", emoji:"📈", colorHex:"FFECEC",
-                     scheme:"jdmobile://share?jumpType=8&jumpUrl=https://mcr.jd.com/credit_home/pages/index.html%3FbtPageType%3DBT%26channelName%3D024", web:"https://jr.jd.com/", desc:"签到领钢镚"),
         SignPlatform(id:"ccblife", name:"建行生活", emoji:"🏦", colorHex:"EAF0FF",
                      scheme:"cloudapp://utils?t=1&target=url&ccbParam=https://res.yunbusiness.ccb.com/gbchannel/e_report/CCBLIFE/index.html#/signIn", web:"http://www.ccb.com/", desc:"签到领券"),
         // v1.1.22 来自小卡包官网、用户实测可直达的建行手机银行签到活动入口
         SignPlatform(id:"ccb", name:"建设银行", emoji:"🏦", colorHex:"EAF0FF",
                      scheme:"com.ccb.ccbDemo://CCBCallCenter?openflag=1&link_id=b7fbcbdcf9814297bdb479ebcd224419&funcid=01909001", web:"http://www.ccb.com/", desc:"每日签到领积分"),
-        SignPlatform(id:"dewu", name:"得物", emoji:"👟", colorHex:"ECECF5",
-                     scheme:"dewuapp://m.poizon.com/router/web/BrowserPage?loadUrl=https://cdn-m.dewu.com/h5-growth/sign-in%3FnavControl%3D1%26toolbarControl%3D1%26env%3Dpro", web:"https://www.dewu.com/", desc:"每日签到"),
-        SignPlatform(id:"baidupanet", name:"百度网盘", emoji:"☁️", colorHex:"E6EFFF",
-                     scheme:"bdnetdisk://n/action.HUO_DONG?type=invitation&ext={%22activityId%22:879311679984}", web:"https://pan.baidu.com/", desc:"签到领积分换会员"),
         SignPlatform(id:"ximalaya", name:"喜马拉雅", emoji:"🎙️", colorHex:"FFF0E6",
                      scheme:"iting://open?msg_type=94&bundle=rn_credit_center&reuse=true&srcChannel=mine_page", web:"https://www.ximalaya.com/", desc:"签到领现金/会员"),
-        SignPlatform(id:"ucbrowser", name:"UC浏览器", emoji:"🌐", colorHex:"E6F0FF",
-                     scheme:"uclink://www.uc.cn/f11f7cb5d16fa0969d670c1eccc6053d?action=open_url&url=https://broccoli.uc.cn/apps/uc_welfare/routes/welfare_piggy", web:"https://www.ucweb.com/", desc:"签到领积分"),
         SignPlatform(id:"baidumap", name:"百度地图", emoji:"🗺️", colorHex:"E4F2FF",
                      scheme:"baidumap://map/cost_share?url=https://map.baidu.com/goldmall/index.html%3Ftask_from%3Dweibo", web:"https://map.baidu.com/", desc:"签到领积分"),
         SignPlatform(id:"cainiao", name:"菜鸟", emoji:"📮", colorHex:"E6F5EB",
@@ -92,7 +66,7 @@ enum BuiltinPlatforms {
                      scheme:"mihoyobbs://webview?link=https://webstatic.mihoyo.com/bbs/event/signin-ys/index.html%3Fbbs_auth_required%3Dtrue%26act_id%3De202009291139501", web:"https://www.miyoushe.com/", desc:"社区签到领米游币")
     ]
 
-    static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd"]
+    static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "pdd"]
 
     static func todayString() -> String {
         let d = Date()
