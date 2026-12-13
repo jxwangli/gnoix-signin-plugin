@@ -12,25 +12,35 @@ struct PlatformManageView: View {
     var body: some View {
         NavigationStack {
             List {
-                ForEach(store.state.platforms) { p in
-                    HStack(spacing: 12) {
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 8).fill(Color(hex: p.colorHex))
-                            Text(p.emoji).font(.system(size: 18))
-                        }.frame(width: 30, height: 30)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(p.name).font(.subheadline.weight(.semibold))
-                            Text(p.desc).font(.caption2).foregroundColor(.secondary)
+                ForEach(groupByCategory(store.state.platforms)) { group in
+                    Section {
+                        ForEach(group.platforms) { p in
+                            HStack(spacing: 12) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 8).fill(Color(hex: p.colorHex))
+                                    Text(p.emoji).font(.system(size: 18))
+                                }.frame(width: 30, height: 30)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(p.name).font(.subheadline.weight(.semibold))
+                                    Text(p.desc).font(.caption2).foregroundColor(.secondary)
+                                }
+                                Spacer()
+                                Button("编辑") { editing = p }
+                                    .buttonStyle(.bordered).font(.caption)
+                            }
                         }
-                        Spacer()
-                        Button("编辑") { editing = p }
-                            .buttonStyle(.bordered).font(.caption)
-                    }
-                }
-                .onDelete { idx in
-                    for i in idx {
-                        let p = store.state.platforms[i]
-                        if p.isCustom { store.deletePlatform(p.id) }
+                        .onDelete { idx in
+                            for i in idx {
+                                let p = group.platforms[i]
+                                if p.isCustom { store.deletePlatform(p.id) }
+                            }
+                        }
+                    } header: {
+                        HStack(spacing: 6) {
+                            Text(group.category.rawValue)
+                            Text("\(group.platforms.count)").font(.caption)
+                                .foregroundColor(.secondary)
+                        }
                     }
                 }
             }

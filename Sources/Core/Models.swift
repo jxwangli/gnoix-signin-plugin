@@ -209,3 +209,76 @@ enum BuiltinPlatforms {
         return f.string(from: d)
     }
 }
+
+/// 平台分类（仅用于展示分组，不改变持久化数据）
+/// 自定义平台统一归入「自定义」，内置平台按 id 映射，未映射的兜底到「其他」。
+enum PlatformCategory: String, CaseIterable {
+    case shopping = "购物电商"
+    case fresh    = "生鲜超市"
+    case life     = "生活服务"
+    case finance  = "金融支付"
+    case bank     = "银行信用卡"
+    case video    = "视频音乐"
+    case info     = "资讯阅读"
+    case travel   = "出行旅游"
+    case cloud    = "网盘工具"
+    case utility  = "运营商/公共"
+    case other    = "其他"
+    case custom   = "自定义"
+
+    /// 内置平台 id → 分类
+    private static let idMap: [String: PlatformCategory] = [
+        // 购物电商
+        "smzdm":.shopping, "jd":.shopping, "taobao":.shopping, "pdd":.shopping,
+        "xianyu":.shopping, "vipshop":.shopping, "suning":.shopping, "jdhealth":.shopping,
+        "tmall":.shopping, "dewu":.shopping, "etao":.shopping, "daojia":.shopping,
+        "jddread":.shopping,
+        // 生鲜超市
+        "duodian":.fresh, "hema":.fresh, "dingdong":.fresh,
+        // 生活服务
+        "meituan":.life, "eleme":.life, "dianping":.life,
+        // 金融支付
+        "alipay":.finance, "unionpay":.finance, "jdjr":.finance, "ebank":.finance,
+        "miwallet":.finance, "ccblife":.finance,
+        // 银行信用卡
+        "cmb":.bank, "icbc":.bank, "ccb":.bank, "boc":.bank, "abchina":.bank,
+        "psbc":.bank, "commbank":.bank, "zsh":.bank, "maidanba":.bank,
+        "dongkakongjian":.bank, "yangguang":.bank, "pudaxixi":.bank,
+        "faxianjingcai":.bank, "haoxingdong":.bank, "icbcelife":.bank,
+        // 视频音乐
+        "bilibili":.video, "douyin":.video, "douyinlite":.video, "kuaishou":.video,
+        "iqiyi":.video, "youku":.video, "tencentvideo":.video, "mango":.video,
+        "neteasemusic":.video, "netease":.video, "miguvideo":.video,
+        // 资讯阅读
+        "weibo":.info, "zhihu":.info, "xiaohongshu":.info, "toutiao":.info,
+        "baidu":.info, "fanqie":.info, "weread":.info,
+        // 出行旅游
+        "gaode":.travel, "didi":.travel, "hellobike":.travel, "ctrip":.travel,
+        "qunar":.travel, "fliggy":.travel, "12306":.travel, "airchina":.travel,
+        "ceair":.travel, "csair":.travel, "nio":.travel,
+        // 网盘工具
+        "baidupanet":.cloud, "quark":.cloud,
+        // 运营商/公共
+        "cmcc":.utility, "unicom":.utility, "telecom":.utility, "sgcc":.utility
+    ]
+
+    static func of(_ p: SignPlatform) -> PlatformCategory {
+        if p.isCustom { return .custom }
+        return idMap[p.id] ?? .other
+    }
+}
+
+/// 一个分类下的平台集合，供列表分组展示
+struct PlatformGroup: Identifiable {
+    let category: PlatformCategory
+    let platforms: [SignPlatform]
+    var id: String { category.rawValue }
+}
+
+/// 按分类顺序把平台分组，空分类自动跳过
+func groupByCategory(_ platforms: [SignPlatform]) -> [PlatformGroup] {
+    PlatformCategory.allCases.compactMap { cat in
+        let items = platforms.filter { PlatformCategory.of($0) == cat }
+        return items.isEmpty ? nil : PlatformGroup(category: cat, platforms: items)
+    }
+}

@@ -53,12 +53,18 @@ struct SignInRootView: View {
                         Text("只负责把您送到签到页门口，最后一下请自己点。不碰账号密码，不会黑号。")
                     }
 
-                    Section {
-                        ForEach(store.state.platforms) { p in
-                            allRow(p)
+                    ForEach(groupByCategory(store.state.platforms)) { group in
+                        Section {
+                            ForEach(group.platforms) { p in
+                                allRow(p)
+                            }
+                        } header: {
+                            HStack(spacing: 6) {
+                                Text(group.category.rawValue)
+                                Text("\(group.platforms.count)").font(.caption)
+                                    .foregroundColor(.secondary)
+                            }
                         }
-                    } header: {
-                        Text("全部平台")
                     }
                 }
                 .listStyle(.insetGrouped)
