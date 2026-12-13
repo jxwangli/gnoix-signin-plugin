@@ -136,7 +136,7 @@ struct SignInRootView: View {
 
                     Text(finished ? "全部签完啦！" : (total == 0 ? "先添加常用平台" : "还差 \(total - done) 项没签"))
                         .font(.system(size: 19, weight: .bold)).foregroundColor(AppTheme.ink)
-                    Text("已确认 \(done)/\(total) 项 · 「去签到」直达，「看路径」照着签")
+                    Text("已确认 \(done)/\(total) 项 · 点「去签到」一键直达")
                         .font(.caption).foregroundColor(AppTheme.ink2)
                 }
                 Spacer()
@@ -153,7 +153,7 @@ struct SignInRootView: View {
             .frame(height: 9)
 
             HStack {
-                Text(finished ? "明天见，辛苦啦" : "有直达入口的点「去签到」，其余点「看路径」照着签")
+                Text(finished ? "明天见，辛苦啦" : "点「去签到」一键直达签到页")
                     .font(.caption2).foregroundColor(AppTheme.ink2)
                 Spacer()
                 Button { startRelay() } label: {
