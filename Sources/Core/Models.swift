@@ -63,10 +63,31 @@ enum BuiltinPlatforms {
         SignPlatform(id:"aliyundrive", name:"阿里云盘", emoji:"☁️", colorHex:"E6F0FF",
                      scheme:"smartdrive://webview?source_type=scheme&url=https://pages.aliyundrive.com/mobile-page/web/dailycheck.html%3FdisableNav%3DYES", web:"https://www.aliyundrive.com/", desc:"签到领会员/空间"),
         SignPlatform(id:"miyoushe", name:"米游社", emoji:"🎮", colorHex:"E6F0FF",
-                     scheme:"mihoyobbs://webview?link=https://webstatic.mihoyo.com/bbs/event/signin-ys/index.html%3Fbbs_auth_required%3Dtrue%26act_id%3De202009291139501", web:"https://www.miyoushe.com/", desc:"社区签到领米游币")
+                     scheme:"mihoyobbs://webview?link=https://webstatic.mihoyo.com/bbs/event/signin-ys/index.html%3Fbbs_auth_required%3Dtrue%26act_id%3De202009291139501", web:"https://www.miyoushe.com/", desc:"社区签到领米游币"),
+        // v1.1.28 恢复/新增：来自「没事签个到」权威抓包签到清单，内嵌页均为签到/任务页
+        SignPlatform(id:"alipay", name:"支付宝", emoji:"💰", colorHex:"E4F2FF",
+                     scheme:"alipays://platformapi/startapp?appId=68687805&url=https%3A%2F%2Frender.alipay.com%2Fp%2Fyuyan%2F180020380000000023%2Fpoint-sign-in.html", web:"https://www.alipay.com/", desc:"会员签到"),
+        SignPlatform(id:"unionpay", name:"云闪付", emoji:"💳", colorHex:"FFE8E8",
+                     scheme:"upwallet://applet?toLink=https%3A%2F%2Fcloudvip.95516.com%2F%3Ftype%3DgainPoint%26activeId%3D0&encryptAppId=472741b326b7bb5c&partnerId=86e1fc9a2f234b1597cfcaa45c9e9512&scenarioId=1006", web:"https://www.unionpay.com/", desc:"签到领积分"),
+        SignPlatform(id:"weibo", name:"微博", emoji:"📱", colorHex:"FFE9EC",
+                     scheme:"sinaweibo://browser?back_me_refresh=1&url=https%3A%2F%2Fm.weibo.cn%2Fc%2Fcheckin%3Fhash%3Dsign%26luicode%3D20000301", web:"https://weibo.com/", desc:"签到打卡"),
+        SignPlatform(id:"kuaishou", name:"快手", emoji:"🎬", colorHex:"FFF1E6",
+                     scheme:"kwai://webview?url=https://encourage.kuaishou.com/kwai/task?layoutType=4&hyId=encourage_earning&source=unionSignInCalendar&disableGrowthPop=true&forceDisableGrowthPop=true", web:"https://www.kuaishou.com/", desc:"签到领金币"),
+        SignPlatform(id:"dewu", name:"得物", emoji:"👟", colorHex:"ECECF5",
+                     scheme:"dewuapp://m.poizon.com/router/web/BrowserPage?loadUrl=https%3A%2F%2Fcdn-m.dewu.com%2Fh5-growth%2Fsign-in%3FnavControl%3D1%26toolbarControl%3D1%26env%3Dpro%26noticeType%3D5", web:"https://www.dewu.com/", desc:"每日签到"),
+        SignPlatform(id:"gaode", name:"高德地图", emoji:"🗺️", colorHex:"E4F2FF",
+                     scheme:"amapuri://webview/amaponline?url=https://dache.amap.com/common/amap%3FbizVersion%3D060205%26source%3DpersonalCenter%23/welfare/welfare-center", web:"https://www.amap.com/", desc:"签到领积分"),
+        SignPlatform(id:"jdjr", name:"京东金融", emoji:"📈", colorHex:"FFECEC",
+                     scheme:"jdmobile://share?jumpType=7&jumpUrl=4120&channel=default&sourceUrl=1000*https%3A%2F%2Fmember.jr.jd.com%2Factivity%2Fsign%2Fv5%2FindexV2.html%3Fid%3D7038&source=&sourceParam=", web:"https://jr.jd.com/", desc:"签到领钢镚"),
+        SignPlatform(id:"xianyu", name:"闲鱼", emoji:"🐟", colorHex:"FFF3D6",
+                     scheme:"fleamarket://2.taobao.com/onepiece?source=auto&action=ali.open.nav&module=h5&bootimage=0&h5Url=fleamarket%3A%2F%2Ffish_coin_game%3Fflutter%3Dtrue%26showTask%3Dtrue", web:"https://www.goofish.com/", desc:"金币签到游戏"),
+        SignPlatform(id:"meituan", name:"美团", emoji:"🍜", colorHex:"FFF3D6",
+                     scheme:"imeituan://www.meituan.com/web?notitlebar=1&url=https://web-vip.meituan.com/new-growth?anchor=tasks", web:"https://i.meituan.com/", desc:"签到领红包"),
+        SignPlatform(id:"baidupanet", name:"百度网盘", emoji:"☁️", colorHex:"E6EFFF",
+                     scheme:"bdnetdisk://n/action.HUO_DONG?type=invitation&ext={%22activityId%22:879311679984}&url=https://pan.baidu.com/act/task/mainpage", web:"https://pan.baidu.com/", desc:"签到领积分"),
     ]
 
-    static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "pdd"]
+    static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "pdd", "alipay"]
 
     static func todayString() -> String {
         let d = Date()
