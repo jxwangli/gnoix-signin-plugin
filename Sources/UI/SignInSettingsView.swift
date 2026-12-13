@@ -90,7 +90,7 @@ struct SignInSettingsView: View {
                 }
 
                 Section("关于") {
-                    LabeledContent("当前版本", value: "v1.1.22")
+                    LabeledContent("当前版本", value: "v1.1.23")
                     Text("只送到签到门口，不碰账号密码，不做代签。")
                         .font(.caption).foregroundColor(.secondary)
                 }
@@ -201,7 +201,7 @@ struct SignInSettingsView: View {
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.22"
+                    let current = "1.1.23"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {

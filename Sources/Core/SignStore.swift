@@ -35,6 +35,20 @@ final class SignStore: ObservableObject {
                 decoded.selected.removeAll { dead.contains($0) }
                 decoded.signed.removeAll { dead.contains($0) }
             }
+            // v1.1.23 修复「打开即闪退」：
+            // 用户从 100+/114 平台版本多次升降级到 30 平台，本地持久化 JSON 可能
+            // 残留重复 id 或已失效 id。SwiftUI 的 ForEach 遇到重复 id 会在视图构建时
+            // 直接抛运行时异常（The ID was used more than once），表现为插件加载成功、
+            // 一点开就闪退。这里做有序去重 + 有效性校验，兜住所有脏数据。
+            var seenIDs = Set<String>()
+            decoded.platforms = decoded.platforms.filter { seenIDs.insert($0.id).inserted }
+            let validIDs = Set(decoded.platforms.map { $0.id })
+            func orderedUnique(_ arr: [String]) -> [String] {
+                var s = Set<String>()
+                return arr.filter { validIDs.contains($0) && s.insert($0).inserted }
+            }
+            decoded.selected = orderedUnique(decoded.selected)
+            decoded.signed = orderedUnique(decoded.signed)
             self.state = decoded
         } else {
             self.state = SignState(
@@ -56,7 +70,10 @@ final class SignStore: ObservableObject {
     // MARK: - 查询
     func platform(id: String) -> SignPlatform? { state.platforms.first { $0.id == id } }
     var selectedPlatforms: [SignPlatform] {
-        state.selected.compactMap { platform(id: $0) }
+        // 双保险：即便 state.selected 因旧数据含重复 id，也在这里去重，
+        // 保证 ForEach(sortedSelected) 的 id 唯一，杜绝视图构建时崩溃。
+        var seen = Set<String>()
+        return state.selected.compactMap { platform(id: $0) }.filter { seen.insert($0.id).inserted }
     }
     var signedCount: Int { selectedPlatforms.filter { state.signed.contains($0.id) }.count }
     var remaining: Int { selectedPlatforms.count - signedCount }
