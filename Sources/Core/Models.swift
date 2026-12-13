@@ -158,74 +158,6 @@ enum PlatformCategory: String, CaseIterable {
     case other    = "其他"
     case custom   = "自定义"
 
-    /// 内置平台 id → 分类
-    private static let idMap: [String: PlatformCategory] = [
-        // 购物电商
-        "smzdm":.shopping, "jd":.shopping, "taobao":.shopping, "pdd":.shopping,
-        "xianyu":.shopping, "vipshop":.shopping, "suning":.shopping, "jdhealth":.shopping,
-        "tmall":.shopping, "dewu":.shopping, "etao":.shopping, "daojia":.shopping,
-        "jddread":.shopping,
-        // 生鲜超市
-        "duodian":.fresh, "hema":.fresh, "dingdong":.fresh,
-        // 生活服务
-        "meituan":.life, "eleme":.life, "dianping":.life,
-        // 金融支付
-        "alipay":.finance, "unionpay":.finance, "jdjr":.finance, "ebank":.finance,
-        "miwallet":.finance, "ccblife":.finance,
-        // 银行信用卡
-        "cmb":.bank, "icbc":.bank, "ccb":.bank, "boc":.bank, "abchina":.bank,
-        "psbc":.bank, "commbank":.bank, "zsh":.bank, "maidanba":.bank,
-        "dongkakongjian":.bank, "yangguang":.bank, "pudaxixi":.bank,
-        "faxianjingcai":.bank, "haoxingdong":.bank, "icbcelife":.bank,
-        // 视频音乐
-        "bilibili":.video, "douyin":.video, "douyinlite":.video, "kuaishou":.video,
-        "iqiyi":.video, "youku":.video, "tencentvideo":.video, "mango":.video,
-        "neteasemusic":.video, "netease":.video, "miguvideo":.video,
-        // 资讯阅读
-        "weibo":.info, "zhihu":.info, "xiaohongshu":.info, "toutiao":.info,
-        "baidu":.info, "fanqie":.info, "weread":.info,
-        // 出行旅游
-        "gaode":.travel, "didi":.travel, "hellobike":.travel, "ctrip":.travel,
-        "qunar":.travel, "fliggy":.travel, "12306":.travel, "airchina":.travel,
-        "ceair":.travel, "csair":.travel, "nio":.travel,
-        // 网盘工具
-        "baidupanet":.cloud, "quark":.cloud,
-        // 运营商/公共
-        "cmcc":.utility, "unicom":.utility, "telecom":.utility, "sgcc":.utility,
-        // —— v1.1.7 新增平台分类（仅新增 id，已映射的不重复）——
-        "ximalaya":.video, "ixigua":.video, "qishui":.video, "huoshan":.video,
-        "hongguoduanju":.video, "changdutingshu":.video,
-        "kuaishoulite":.video, "baidulite":.info, "toutiaolite":.info,
-        "wukongbrowser":.info, "ucbrowser":.info, "qqbrowser":.cloud,
-        "ly":.travel, "baidumap":.travel, "cainiao":.life,
-        "keep":.life, "moji":.utility, "pingan":.bank,
-        // —— v1.1.11 GitHub 清单新增分类 ——
-        "aliyundrive":.cloud, "youdaonote":.cloud,
-        "kgqq":.video, "acfun":.video,
-        "xiaomiyoupin":.shopping, "damai":.life,
-        "miyoushe":.info,
-        "tieba":.info,
-        "wps":.utility,
-        "cloud189":.cloud,
-        "duokan":.info,
-        "ireader":.info,
-        "wzyd":.video,
-        "mimotion":.life,
-        "oneplus":.info,
-        "meizu":.info,
-        "heyTap":.shopping,
-        "v2ex":.info,
-        "csdn":.info,
-        "pojie":.info,
-        "picacomic":.video,
-        // —— v1.1.29 新增 ——
-        "mgtv":.video, "qqreader":.info, "dotao":.shopping, "douyin":.video,
-        "starrail":.info, "aliyun":.utility, "xuexi":.info, "ddxq":.life,
-        "xiaodigu":.life, "changan":.utility,
-        // —— v1.1.31 新增 ——
-        "zhuanzhuan":.shopping, "youa":.cloud
-    ]
-
     /// 分类展示图标（SF Symbols）
     var icon: String {
         switch self {
@@ -244,9 +176,65 @@ enum PlatformCategory: String, CaseIterable {
         }
     }
 
+    /// v1.1.38 崩溃根治：崩溃堆栈显示 `PlatformCategory.idMap` 的静态懒初始化器(_WZ)
+    /// 在插件动态库环境下触发 Swift 运行时陷阱(SIGTRAP signal 5)，位于
+    /// PlatformListView.body → groupByCategory → PlatformCategory.of → idMap 初始化 链路。
+    /// 改为直接 switch，不依赖任何 static let 字典的懒初始化，彻底移除 _WZ 崩溃点。
     static func of(_ p: SignPlatform) -> PlatformCategory {
         if p.isCustom { return .custom }
-        return idMap[p.id] ?? .other
+        return category(forID: p.id)
+    }
+
+    /// 纯函数计算分类：无静态存储、无懒初始化，避免动态库里 static let 初始化陷阱。
+    private static func category(forID id: String) -> PlatformCategory {
+        switch id {
+        // 购物电商
+        case "smzdm", "jd", "taobao", "pdd", "xianyu", "vipshop", "suning", "jdhealth",
+             "tmall", "dewu", "etao", "daojia", "jddread", "xiaomiyoupin",
+             "dotao", "heyTap", "zhuanzhuan":
+            return .shopping
+        // 生鲜超市
+        case "duodian", "hema", "dingdong", "ddxq":
+            return .fresh
+        // 生活服务
+        case "meituan", "eleme", "dianping", "cainiao", "keep", "damai",
+             "mimotion", "xiaodigu":
+            return .life
+        // 金融支付
+        case "alipay", "unionpay", "jdjr", "ebank", "miwallet", "ccblife":
+            return .finance
+        // 银行信用卡
+        case "cmb", "icbc", "ccb", "boc", "abchina", "psbc", "commbank", "zsh",
+             "maidanba", "dongkakongjian", "yangguang", "pudaxixi",
+             "faxianjingcai", "haoxingdong", "icbcelife", "pingan":
+            return .bank
+        // 视频音乐
+        case "bilibili", "douyin", "douyinlite", "kuaishou", "iqiyi", "youku",
+             "tencentvideo", "mango", "mgtv", "neteasemusic", "netease", "miguvideo",
+             "ximalaya", "ixigua", "qishui", "huoshan", "hongguoduanju",
+             "changdutingshu", "kuaishoulite", "kgqq", "acfun", "wzyd", "picacomic":
+            return .video
+        // 资讯阅读
+        case "weibo", "zhihu", "xiaohongshu", "toutiao", "baidu", "fanqie", "weread",
+             "baidulite", "toutiaolite", "wukongbrowser", "ucbrowser", "miyoushe",
+             "tieba", "duokan", "ireader", "oneplus", "meizu", "v2ex", "csdn",
+             "pojie", "starrail", "xuexi", "qqreader":
+            return .info
+        // 出行旅游
+        case "gaode", "didi", "hellobike", "ctrip", "qunar", "fliggy", "12306",
+             "airchina", "ceair", "csair", "nio", "ly", "baidumap":
+            return .travel
+        // 网盘工具
+        case "baidupanet", "quark", "aliyundrive", "youdaonote", "qqbrowser",
+             "cloud189", "youa":
+            return .cloud
+        // 运营商/公共
+        case "cmcc", "unicom", "telecom", "sgcc", "moji", "aliyun", "wps",
+             "changan":
+            return .utility
+        default:
+            return .other
+        }
     }
 }
 

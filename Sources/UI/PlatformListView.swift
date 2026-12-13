@@ -2,82 +2,41 @@ import Foundation
 import SwiftUI
 import GnoixPluginKit
 
-/// 平台页（v1.1.37 保守重写）：
-/// 旧版用「ScrollView + 自定义卡片 + 分类chips(ForEach(allCases)+if视图) + 折叠动画」，
-/// 崩溃自诊断定位到卡在「分类chips」——SwiftUI 在宿主插件里对嵌套 ForEach + @ViewBuilder + if 视图敏感。
-/// 本版改为最保守的系统 List + Section + 扁平行，ForEach 一律用数组下标做 id，
-/// 去掉 chips 筛选 / 折叠动画 / 凑数卡片，只保留核心：搜索、图标、分类、添加/取消。
+/// 平台页（v1.1.38 极简止血版）：
+/// 连续多版「点平台闪退」，诊断 trace 停在「平台页:body」附近。
+/// 静态排查已排除：重复 id / 越界 / 图标损坏 / 颜色解析 / 主题注入 / 强解包。
+/// 本版把平台页砍到最保守：ScrollView + VStack + ForEach(下标 id) + 纯 Text 行，
+/// 去掉 NavigationStack / List / 分类 chips / 图标资源加载 / SignGuide.guide / 搜索焦点，
+/// 只保留核心「显示平台名 + 点击勾选」。逐层埋 trace，崩溃后到「我的」页看停在哪一层。
 @MainActor
 struct PlatformListView: View {
     @ObservedObject var store: SignStore
     let theme: GnoixThemeProviding
 
-    @State private var searchText = ""
-
-    /// 过滤后的平台（搜索为空时全部）
-    private var platforms: [SignPlatform] {
-        let list = store.uniquePlatforms
-        if searchText.trimmingCharacters(in: .whitespaces).isEmpty { return list }
-        return list.filter {
-            $0.name.localizedCaseInsensitiveContains(searchText)
-                || $0.id.localizedCaseInsensitiveContains(searchText)
-        }
-    }
-
-    /// 分组（按分类顺序）
-    private var groups: [PlatformGroup] {
-        groupByCategory(platforms)
-    }
+    private var platforms: [SignPlatform] { store.uniquePlatforms }
 
     var body: some View {
         let _ = store.trace("平台页:body")
-        return NavigationStack {
-            List {
-                Section {
-                    TextField("搜索 App 名称", text: $searchText)
-                        .font(.subheadline)
-                } header: {
-                    Text("已选 \(store.selectedPlatforms.count) 个 · 点行添加/取消")
-                }
-
-                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
-                    Section {
-                        ForEach(Array(group.platforms.enumerated()), id: \.offset) { _, p in
-                            platformRow(p)
-                        }
-                    } header: {
-                        Text(group.category.rawValue)
-                    }
+        return ScrollView {
+            VStack(spacing: 10) {
+                ForEach(Array(platforms.enumerated()), id: \.offset) { idx, p in
+                    platformRow(p, idx: idx)
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(AppTheme.bg)
-            .navigationTitle("支持的 App")
-            .navigationBarTitleDisplayMode(.inline)
-            .tint(AppTheme.accent)
-            // 整屏渲染完成才写这个标记；若崩溃后重启，「我的」页仍显示旧标记，可定位。
-            .task { store.trace("平台页-渲染完成-OK") }
+            .padding(16)
         }
+        .background(AppTheme.bg)
+        .task { store.trace("平台页-渲染完成-OK") }
     }
 
-    /// 单个平台行（最保守写法：无自定义卡片、无动画、无 @ViewBuilder 函数）
-    private func platformRow(_ p: SignPlatform) -> some View {
-        let _ = store.trace("平台页:行[\(p.id)]")
-        let on = store.isSelected(p.id)
-        return HStack(spacing: 12) {
-            PlatformIconView(platform: p, size: 34)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(p.name).font(.subheadline.weight(.semibold)).foregroundColor(AppTheme.ink)
-                Text(SignGuide.guide(for: p))
-                    .font(.caption2).foregroundColor(AppTheme.ink2).lineLimit(1)
-            }
-            Spacer(minLength: 4)
-            if on {
-                Image(systemName: "checkmark.circle.fill")
-                    .foregroundColor(AppTheme.done)
-            } else {
-                Image(systemName: "plus.circle")
-                    .foregroundColor(AppTheme.accent)
+    private func platformRow(_ p: SignPlatform, idx: Int) -> some View {
+        let _ = store.trace("平台页:行[\(idx)]\(p.id)")
+        return HStack(spacing: 10) {
+            Text(p.emoji).font(.title3)
+            Text(p.name).font(.subheadline).foregroundColor(AppTheme.ink)
+            Spacer()
+            if store.isSelected(p.id) {
+                Text("✓").font(.subheadline.weight(.bold)).foregroundColor(AppTheme.done)
             }
         }
         .contentShape(Rectangle())
