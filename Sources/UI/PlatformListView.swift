@@ -192,7 +192,7 @@ struct PlatformListView: View {
             PlatformIconView(platform: p, size: 38)
             VStack(alignment: .leading, spacing: 3) {
                 Text(p.name).font(.subheadline.weight(.semibold)).foregroundColor(AppTheme.ink)
-                Text("\(p.desc) · \(addedCount(p))人已添加")
+                Text("\(SignGuide.guide(for: p)) · \(addedCount(p))人已添加")
                     .font(.caption2).foregroundColor(AppTheme.ink2).lineLimit(1)
             }
             Spacer(minLength: 4)

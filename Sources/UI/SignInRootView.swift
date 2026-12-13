@@ -236,7 +236,7 @@ struct SignInRootView: View {
     private var shareText: String {
         var lines = ["我的签到清单（轻松签到）"]
         for p in selected {
-            lines.append("\(store.isSigned(p.id) ? "✓" : "○") \(p.name) — \(p.desc)")
+            lines.append("\(store.isSigned(p.id) ? "✓" : "○") \(p.name) — \(SignGuide.guide(for: p))")
         }
         return lines.joined(separator: "\n")
     }
@@ -250,8 +250,8 @@ struct SignInRootView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(p.name).font(.subheadline.weight(.semibold))
                     .foregroundColor(AppTheme.ink)
-                Text(p.desc).font(.caption2).foregroundColor(AppTheme.ink2)
-                    .lineLimit(1)
+                Text(SignGuide.guide(for: p)).font(.caption2).foregroundColor(AppTheme.ink2)
+                    .lineLimit(2)
             }
             Spacer(minLength: 4)
 
