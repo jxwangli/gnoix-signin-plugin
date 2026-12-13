@@ -1,11 +1,11 @@
 {
   "id": "signin",
   "name": "签到清单",
-  "version": "1.1.17",
+  "version": "1.1.18",
   "apiVersion": 1,
   "entryClass": "GnoixSignInPlugin",
   "binaryPath": "SignInPlugin.framework/SignInPlugin",
   "author": "轻简签到 · 本地清单 + 接力唤起，不碰账号密码",
-  "details": "签到清单插件：勾选常用平台、一键唤起签到页、接力连跳、每日自动重置。仅做页面跳转，不代签、不碰账号密码。",
+  "details": "签到清单插件：100个常用平台，勾选管理、接力连跳、每日自动重置。京东一键直达签到页；其余打开App并给出精确签到路径照着点。仅做跳转与指路，不代签、不碰账号密码。",
   "updateURL": "https://api.github.com/repos/jxwangli/gnoix-signin-plugin/releases/latest"
 }
