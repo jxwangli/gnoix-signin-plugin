@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import UIKit
 import GnoixPluginKit
 
 /// 签到清单主页：进度条 + 今日清单（已签沉底）+ 接力 + 全部平台管理入口
@@ -13,6 +14,7 @@ struct SignInRootView: View {
     @State private var relayActive = false
     @State private var relayQueue: [String] = []
     @State private var relayIndex = 0
+    @State private var toastMessage: String?
     @Environment(\.scenePhase) private var scenePhase
 
     private var selected: [SignPlatform] { store.selectedPlatforms }
@@ -62,6 +64,19 @@ struct SignInRootView: View {
                 .listStyle(.insetGrouped)
 
                 if relayActive { relayBar }
+
+                if let msg = toastMessage {
+                    HStack(spacing: 8) {
+                        Image(systemName: "checkmark.circle.fill").foregroundColor(.green)
+                        Text(msg).font(.subheadline.weight(.semibold))
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 12)
+                    .background(.regularMaterial, in: Capsule())
+                    .shadow(radius: 6)
+                    .padding(.bottom, relayActive ? 108 : 24)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .animation(.spring(response: 0.3), value: toastMessage)
+                }
             }
             .navigationTitle("签到")
             .toolbar {
@@ -141,7 +156,8 @@ struct SignInRootView: View {
             Button(signed ? "再开" : "去签到") { SignServices.openApp(p) }
                 .buttonStyle(.borderedProminent).tint(theme.accentColor).font(.caption)
             Button {
-                store.toggleSigned(p.id); refreshReminder()
+                let nowSigned = markSigned(p.id)
+                if nowSigned { feedback("\(p.name) 签到完成 ✓") }
             } label: {
                 Image(systemName: signed ? "checkmark.circle.fill" : "circle")
                     .foregroundColor(signed ? .green : .secondary).font(.title3)
@@ -203,17 +219,47 @@ struct SignInRootView: View {
 
     private func openCurrentRelay() {
         guard relayIndex < relayQueue.count, let p = store.platform(id: relayQueue[relayIndex]) else {
-            relayActive = false; refreshReminder(); return
+            relayActive = false
+            refreshReminder()
+            feedback("今日清单全部完成 🎉")
+            return
         }
         if !store.isSigned(p.id) { SignServices.openApp(p) }
     }
 
     private func advanceRelay(mark: Bool) {
         if mark, relayIndex < relayQueue.count {
-            store.markSigned(relayQueue[relayIndex])
+            let id = relayQueue[relayIndex]
+            store.markSigned(id)
+            if let p = store.platform(id: id) { feedback("\(p.name) 签到完成 ✓") }
         }
         relayIndex += 1
         openCurrentRelay()
+    }
+
+    /// 切换某个平台的已签状态，返回切换后是否为「已签」
+    @discardableResult
+    private func markSigned(_ id: String) -> Bool {
+        let wasSigned = store.isSigned(id)
+        store.toggleSigned(id)
+        refreshReminder()
+        // 手动勾选完成最后一个时，延迟给一个汇总提示
+        if !wasSigned && store.remaining == 0 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                feedback("今日清单全部完成 🎉")
+            }
+        }
+        return !wasSigned
+    }
+
+    /// 签到反馈：轻震动 + toast 提示
+    private func feedback(_ message: String) {
+        let generator = UINotificationFeedbackGenerator()
+        generator.notificationOccurred(.success)
+        toastMessage = message
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
+            if toastMessage == message { toastMessage = nil }
+        }
     }
 
     private func refreshReminder() {

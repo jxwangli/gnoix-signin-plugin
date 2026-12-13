@@ -149,3 +149,37 @@ jobs:
           req("PATCH","/git/refs/heads/dist",{"sha":nc["sha"]})
           print(f"✅ 已同步 dist：{name}",flush=True)
           PYEOF
+
+      # 发布 GitHub Release，作为宿主「插件内更新」数据源：
+      # 宿主读 manifest.updateURL(=本仓库 releases/latest)，解析 tag_name(去 v 比版本)
+      # + assets 里 .gnoixplugin 的 browser_download_url(HTTPS) 下载安装。
+      - name: 发布 GitHub Release（插件内更新源）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          VER=$(python3 -c "import json;print(json.load(open('SignInPlugin/manifest.json'))['version'])")
+          TAG="v${VER}"
+          PKG_DIR="SignInPlugin/ci/out/SignInPlugin.gnoixplugin"
+          ASSET="SignInPlugin_v${VER}.gnoixplugin"
+          # 产物是目录，打成 .gnoixplugin(zip) 才能作为 Release asset
+          python3 - "$PKG_DIR" "$ASSET" <<'PYEOF'
+          import zipfile, os, sys
+          pkg_dir, out = sys.argv[1], sys.argv[2]
+          assert os.path.isdir(pkg_dir), '产物目录不存在: ' + pkg_dir
+          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf:
+              for root, dirs, files in os.walk(pkg_dir):
+                  for fn in files:
+                      fp = os.path.join(root, fn)
+                      zf.write(fp, os.path.relpath(fp, pkg_dir))
+          print('Release asset 已打包:', out, os.path.getsize(out), '字节')
+          PYEOF
+          NOTES="签到清单插件 v${VER}。\n\n- 扩充常用签到平台（视频/出行/购物/银行/运营商）\n- 签到完成震动与提示反馈\n- 支持插件内更新\n\n仅送到签到页门口，不碰账号密码。"
+          REPO="$GITHUB_REPOSITORY"
+          # 幂等：同 tag 已存在先删旧 asset 再重建（支持同版本重编）
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release delete "$TAG" --repo "$REPO" -y
+          fi
+          gh release create "$TAG" "$ASSET" --repo "$REPO" \
+            --title "签到清单 v${VER}" --notes "$NOTES" --latest
+          echo "✅ 已发布 $TAG，宿主更新源就绪"
