@@ -2,12 +2,18 @@ import Foundation
 
 /// 签到路径知识库。
 /// 第三方插件无法代替用户在 App 内签到（这是 App 的安全边界），能做的极限是：
-/// 1) 打开目标 App（京东有直达签到页的 deep link，可一键到签到页）；
-/// 2) 给出精确的 App 内签到路径，让用户照着点。
-/// 因此这里从「签什么」升级为「打开 App 后去哪点」，路径统一用 → 分隔，便于 UI 拆分展示。
+/// 1) 有公开签到页 deep link 的平台，点击一键直达签到页；
+/// 2) 其余平台打开目标 App 后给出精确路径，让用户照着点。
+/// 路径统一用 → 分隔，便于 UI 拆分展示。
 enum SignGuide {
-    /// 有直达签到页 deep link 的平台（点击即落到签到页，无需指路）
-    static let directIDs: Set<String> = ["jd"]
+    /// 有直达签到页 deep link 的平台（点击即落到签到页，无需指路）。
+    /// scheme 来自公开抓包库，均为官方活动页结构；若个别活动下线，openApp 会自动降级网页。
+    static let directIDs: Set<String> = [
+        "jd", "smzdm", "taobao", "alipay", "pdd", "meituan", "eleme", "weibo",
+        "iqiyi", "youku", "tencentvideo", "gaode", "unionpay", "jdjr", "ccblife",
+        "tmall", "dewu", "ximalaya", "icbc", "cmb", "aliyundrive", "miyoushe",
+        "baidupanet", "ucbrowser", "vipshop", "kuaishou", "baidumap", "fliggy", "cainiao"
+    ]
 
     static func isDirect(_ p: SignPlatform) -> Bool { directIDs.contains(p.id) }
 
