@@ -1,0 +1,151 @@
+name: 编译签到插件 .gnoixplugin
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  runner-probe:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - name: runner 可用性探针
+        run: |
+          echo "✅ macOS runner 已分配：$(sw_vers -productVersion) / $(uname -m)"
+          xcodebuild -version | head -2
+
+  build:
+    needs: runner-probe
+    runs-on: macos-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: 检出插件源码
+        uses: actions/checkout@v4
+        with:
+          path: SignInPlugin
+
+      - name: 选择 Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+
+      - name: 安装 xcodegen 与 CocoaPods
+        run: |
+          brew install xcodegen
+          sudo gem install cocoapods --no-document
+
+      - name: 克隆 Gnoix 宿主源码（提供 GnoixPluginKit 契约 framework）
+        run: |
+          git clone --depth 1 https://github.com/oilycn/Gnoix.git Gnoix
+          echo "Gnoix 版本：$(git -C Gnoix rev-parse --short HEAD)"
+
+      - name: 安装 Gnoix 依赖
+        working-directory: Gnoix
+        run: pod install || pod install --repo-update
+
+      - name: 编译 GnoixPluginKit.framework
+        run: |
+          mkdir -p SignInPlugin/ci/frameworks
+          xcodebuild \
+            -workspace Gnoix/Gnoix.xcworkspace \
+            -scheme GnoixPluginKit \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ./DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            BUILD_LIBRARY_FOR_DISTRIBUTION=YES build
+          FW=$(find ./DerivedData/Build/Products -type d -name 'GnoixPluginKit.framework' | head -1)
+          if [ -z "$FW" ]; then echo "❌ 未找到 GnoixPluginKit.framework"; exit 1; fi
+          if ! find "$FW" -name 'GnoixPluginKit.swiftmodule' | grep -q .; then
+            echo "❌ framework 缺少 swiftmodule"; exit 1
+          fi
+          cp -R "$FW" SignInPlugin/ci/frameworks/
+          echo "✅ GnoixPluginKit.framework 就绪"
+          KF=$(find ./DerivedData/Build/Products -type d -name 'Kingfisher.framework' | head -1)
+          if [ -n "$KF" ]; then cp -R "$KF" SignInPlugin/ci/frameworks/; echo "✅ Kingfisher.framework 就绪"; fi
+
+      - name: 生成 Xcode 工程
+        working-directory: SignInPlugin/ci
+        run: xcodegen generate --spec project.yml
+
+      - name: 编译 SignInPlugin.framework
+        run: |
+          xcodebuild \
+            -project SignInPlugin/ci/SignInPlugin.xcodeproj \
+            -scheme SignInPlugin \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ./PluginDerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            BUILD_LIBRARY_FOR_DISTRIBUTION=YES clean build
+          FW=$(find ./PluginDerivedData/Build/Products -type d -name 'SignInPlugin.framework' | head -1)
+          if [ -z "$FW" ]; then echo "❌ 未找到 SignInPlugin.framework"; exit 1; fi
+          echo "PLUGIN_FW=$FW" >> $GITHUB_ENV
+
+      - name: 组装 .gnoixplugin 包
+        run: bash SignInPlugin/ci/pack.sh "$PLUGIN_FW" SignInPlugin/ci/out
+
+      - name: 上传插件包
+        uses: actions/upload-artifact@v4
+        with:
+          name: SignInPlugin.gnoixplugin
+          path: SignInPlugin/ci/out/SignInPlugin.gnoixplugin
+          if-no-files-found: error
+
+      - name: 同步插件包到 dist 分支
+        env:
+          GH_TOKEN_FOR_DIST: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, base64, urllib.request, urllib.error, os, time
+          token=os.environ["GH_TOKEN_FOR_DIST"]
+          repo=os.environ["GITHUB_REPOSITORY"]
+          sha0=os.environ["GITHUB_SHA"]
+          api=f"https://api.github.com/repos/{repo}"
+          hdr={"Authorization":f"token {token}","Accept":"application/vnd.github+json",
+               "Content-Type":"application/json","User-Agent":"dist-sync"}
+          def req(method,path,body=None,retries=15):
+              data=json.dumps(body).encode() if body is not None else None
+              for i in range(retries):
+                  try:
+                      r=urllib.request.Request(api+path,data=data,headers=hdr,method=method)
+                      with urllib.request.urlopen(r,timeout=30) as resp:
+                          return json.load(resp)
+                  except urllib.error.HTTPError as e:
+                      if e.code in (502,503,504,429): time.sleep(4); continue
+                      raise RuntimeError(f"{method} {path} HTTP {e.code}: {e.read().decode()[:200]}")
+                  except Exception: time.sleep(4)
+              raise RuntimeError("retry exhausted "+path)
+          import io, zipfile
+          pkg_dir="SignInPlugin/ci/out/SignInPlugin.gnoixplugin"
+          ver=json.load(open("SignInPlugin/manifest.json"))["version"]
+          buf=io.BytesIO()
+          with zipfile.ZipFile(buf,"w",zipfile.ZIP_DEFLATED) as zf:
+              for root,dirs,files in os.walk(pkg_dir):
+                  for fn in files:
+                      fp=os.path.join(root,fn); zf.write(fp,os.path.relpath(fp,pkg_dir))
+          raw=buf.getvalue(); print(f"同步 v{ver}, {len(raw)} 字节",flush=True)
+          assert len(raw)>200_000, "产物过小，打包可能失败"
+          try: req("GET","/git/ref/heads/dist")
+          except Exception:
+              t0=req("GET",f"/git/commits/{sha0}")["tree"]["sha"]
+              c=req("POST","/git/commits",{"message":"init dist","tree":t0,"parents":[sha0]})
+              req("POST","/git/refs",{"ref":"refs/heads/dist","sha":c["sha"]})
+          blob=req("POST","/git/blobs",{"content":base64.b64encode(raw).decode(),"encoding":"base64"})
+          ds=req("GET","/git/ref/heads/dist")["object"]["sha"]
+          dt=req("GET",f"/git/commits/{ds}")["tree"]["sha"]
+          name=f"SignInPlugin_v{ver}.gnoixplugin"
+          nt=req("POST","/git/trees",{"base_tree":dt,"tree":[{"path":name,"mode":"100644","type":"blob","sha":blob["sha"]}]})
+          nc=req("POST","/git/commits",{"message":f"dist: v{ver}","tree":nt["sha"],"parents":[ds]})
+          req("PATCH","/git/refs/heads/dist",{"sha":nc["sha"]})
+          print(f"✅ 已同步 dist：{name}",flush=True)
+          PYEOF

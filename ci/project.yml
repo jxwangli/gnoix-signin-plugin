@@ -1,0 +1,55 @@
+# xcodegen 工程描述：把签到清单插件编译成 SignInPlugin.framework
+# 由 GitHub Actions 在 macOS runner 上执行 `xcodegen generate` 生成 .xcodeproj。
+#
+# ★ 核心机制（与听书插件一致，务必理解）★
+# 插件必须【链接】宿主已加载的 GnoixPluginKit.framework，不能把契约源码编进插件，
+# 否则 ModuleRegistry.shared 等单例会有两份，模块注册后宿主读不到。
+# embed:false 保证运行时复用宿主已加载的那份镜像。
+name: SignInPlugin
+
+options:
+  bundleIdPrefix: cn.oily.gnoix.plugin
+  deploymentTarget:
+    iOS: "16.0"
+  groupSortPosition: bottom
+
+packages: {}
+
+targets:
+  SignInPlugin:
+    type: framework
+    platform: iOS
+    sources:
+      - path: ../Sources
+    dependencies:
+      # 链接宿主 SDK（embed:false → 复用宿主已加载的单例）
+      - framework: frameworks/GnoixPluginKit.framework
+        embed: false
+      # swiftinterface 传递引用 Kingfisher，编译期需解析该 module（ABI 与宿主一致）
+      - framework: frameworks/Kingfisher.framework
+        embed: false
+      - sdk: UIKit.framework
+      - sdk: UserNotifications.framework
+    settings:
+      configs:
+        Debug: &base_settings
+          PRODUCT_BUNDLE_IDENTIFIER: cn.oily.gnoix.plugin.signin
+          INFOPLIST_FILE: ../PluginSupport/SignInPlugin-Info.plist
+          DEFINES_MODULE: YES
+          BUILD_LIBRARY_FOR_DISTRIBUTION: YES
+          SWIFT_VERSION: "5.0"
+          IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+          TARGETED_DEVICE_FAMILY: "1,2"
+          SDKROOT: iphoneos
+          CODE_SIGNING_ALLOWED: NO
+          DYLIB_INSTALL_NAME_BASE: "@rpath"
+          LD_RUNPATH_SEARCH_PATHS:
+            - "$(inherited)"
+            - "@executable_path/Frameworks"
+            - "@loader_path/Frameworks"
+          FRAMEWORK_SEARCH_PATHS:
+            - "$(inherited)"
+            - "$(SRCROOT)/frameworks"
+        Release:
+          <<: *base_settings
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
