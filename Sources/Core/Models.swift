@@ -73,6 +73,9 @@ enum BuiltinPlatforms {
                      scheme:"jdmobile://share?jumpType=8&jumpUrl=https://mcr.jd.com/credit_home/pages/index.html%3FbtPageType%3DBT%26channelName%3D024", web:"https://jr.jd.com/", desc:"签到领钢镚"),
         SignPlatform(id:"ccblife", name:"建行生活", emoji:"🏦", colorHex:"EAF0FF",
                      scheme:"cloudapp://utils?t=1&target=url&ccbParam=https://res.yunbusiness.ccb.com/gbchannel/e_report/CCBLIFE/index.html#/signIn", web:"http://www.ccb.com/", desc:"签到领券"),
+        // v1.1.22 来自小卡包官网、用户实测可直达的建行手机银行签到活动入口
+        SignPlatform(id:"ccb", name:"建设银行", emoji:"🏦", colorHex:"EAF0FF",
+                     scheme:"com.ccb.ccbDemo://CCBCallCenter?openflag=1&link_id=b7fbcbdcf9814297bdb479ebcd224419&funcid=01909001", web:"http://www.ccb.com/", desc:"每日签到领积分"),
         SignPlatform(id:"tmall", name:"天猫", emoji:"🐱", colorHex:"FFE9E9",
                      scheme:"tmall://page.tm/appLink?h5Url=https://pages.tmall.com/wow/go/mx-default/mx-business/7620699c5305458191b82af51826eaee", web:"https://www.tmall.com/", desc:"签到领积分"),
         SignPlatform(id:"dewu", name:"得物", emoji:"👟", colorHex:"ECECF5",

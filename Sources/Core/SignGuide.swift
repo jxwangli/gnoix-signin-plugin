@@ -10,7 +10,7 @@ enum SignGuide {
     /// scheme 来自公开抓包库，均为官方活动页结构；若个别活动下线，openApp 会自动降级网页。
     static let directIDs: Set<String> = [
         "jd", "smzdm", "taobao", "alipay", "pdd", "meituan", "eleme", "weibo",
-        "iqiyi", "youku", "tencentvideo", "gaode", "unionpay", "jdjr", "ccblife",
+        "iqiyi", "youku", "tencentvideo", "gaode", "unionpay", "jdjr", "ccblife", "ccb",
         "tmall", "dewu", "ximalaya", "icbc", "cmb", "aliyundrive", "miyoushe",
         "baidupanet", "ucbrowser", "vipshop", "kuaishou", "baidumap", "fliggy", "cainiao"
     ]
@@ -86,6 +86,7 @@ enum SignGuide {
         "unicom": "我的 → 签到领流量/积分",
         "telecom": "我的 → 签到领流量/积分",
         "ccblife": "首页 → 签到领券",
+        "ccb": "首页 → 签到 → 每日签到",
         "commbank": "我的 → 签到领积分",
         "ebank": "我的 → 任务中心 → 签到",
         "sgcc": "首页 → 网上国网签到攒积分",
