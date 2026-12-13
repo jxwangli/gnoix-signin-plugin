@@ -45,8 +45,6 @@ enum BuiltinPlatforms {
                      scheme:"alipays://platformapi/startapp?appId=68687805&url=https://render.alipay.com/p/yuyan/180020380000000023/point-sign-in.html", web:"https://www.alipay.com/", desc:"会员签到"),
         SignPlatform(id:"pdd", name:"拼多多", emoji:"📦", colorHex:"FFEAEA",
                      scheme:"pinduoduo://com.xunmeng.pinduoduo/https://mobile.yangkeduo.com/pythagoras_ctc_ca.html", web:"https://mobile.yangkeduo.com/", desc:"每日签到"),
-        SignPlatform(id:"meituan", name:"美团", emoji:"🍜", colorHex:"FFF3D6",
-                     scheme:"imeituan://www.meituan.com/web?notitlebar=1&url=https://cube.meituan.com/cube/block/7bb53f589b1f/21960/index.html", web:"https://i.meituan.com/", desc:"签到领红包"),
         SignPlatform(id:"eleme", name:"饿了么", emoji:"🛵", colorHex:"E6F0FF",
                      scheme:"eleme://web?action=ali.open.nav&module=h5&packageName=me.ele&fastmode=1&url=https://air.tb.ele.me/app/conch-page/svip-grade-home/home%3Fpha%3Dtrue", web:"https://h5.ele.me/", desc:"会员签到"),
         SignPlatform(id:"weibo", name:"微博", emoji:"📱", colorHex:"FFE9EC",
@@ -63,8 +61,6 @@ enum BuiltinPlatforms {
                      scheme:"amapuri://webview/amaponline?url=https://dache.amap.com/common/amap%3FbizVersion%3D060205%23/welfare/welfare-center", web:"https://www.amap.com/", desc:"签到领积分"),
         SignPlatform(id:"fliggy", name:"飞猪", emoji:"✈️", colorHex:"FFF0E6",
                      scheme:"taobaotravel://smartbanner?params={%22naviType%22:0}", web:"https://www.fliggy.com/", desc:"会员签到"),
-        SignPlatform(id:"vipshop", name:"唯品会", emoji:"🛍️", colorHex:"FFE8E8",
-                     scheme:"vipshop://showWebview?url=https://mst.vip.com/MNQg6Al5iqqRNrjbEp3ylw.php%3Fwapid%3Dmst_100012184", web:"https://www.vip.com/", desc:"每日签到"),
         SignPlatform(id:"cmb", name:"招商银行", emoji:"🏦", colorHex:"FFE9E9",
                      scheme:"cmbmobilebank://cmbls/functionjump?action=gocorpno&corpno=281957", web:"https://www.cmbchina.com/", desc:"App内签到领积分"),
         SignPlatform(id:"icbc", name:"工商银行", emoji:"🏦", colorHex:"FFECEC",
@@ -78,8 +74,6 @@ enum BuiltinPlatforms {
         // v1.1.22 来自小卡包官网、用户实测可直达的建行手机银行签到活动入口
         SignPlatform(id:"ccb", name:"建设银行", emoji:"🏦", colorHex:"EAF0FF",
                      scheme:"com.ccb.ccbDemo://CCBCallCenter?openflag=1&link_id=b7fbcbdcf9814297bdb479ebcd224419&funcid=01909001", web:"http://www.ccb.com/", desc:"每日签到领积分"),
-        SignPlatform(id:"tmall", name:"天猫", emoji:"🐱", colorHex:"FFE9E9",
-                     scheme:"tmall://page.tm/appLink?h5Url=https://pages.tmall.com/wow/go/mx-default/mx-business/7620699c5305458191b82af51826eaee", web:"https://www.tmall.com/", desc:"签到领积分"),
         SignPlatform(id:"dewu", name:"得物", emoji:"👟", colorHex:"ECECF5",
                      scheme:"dewuapp://m.poizon.com/router/web/BrowserPage?loadUrl=https://cdn-m.dewu.com/h5-growth/sign-in%3FnavControl%3D1%26toolbarControl%3D1%26env%3Dpro", web:"https://www.dewu.com/", desc:"每日签到"),
         SignPlatform(id:"baidupanet", name:"百度网盘", emoji:"☁️", colorHex:"E6EFFF",
@@ -98,7 +92,7 @@ enum BuiltinPlatforms {
                      scheme:"mihoyobbs://webview?link=https://webstatic.mihoyo.com/bbs/event/signin-ys/index.html%3Fbbs_auth_required%3Dtrue%26act_id%3De202009291139501", web:"https://www.miyoushe.com/", desc:"社区签到领米游币")
     ]
 
-    static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd", "meituan"]
+    static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd"]
 
     static func todayString() -> String {
         let d = Date()

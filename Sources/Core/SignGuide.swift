@@ -9,10 +9,10 @@ enum SignGuide {
     /// 有直达签到页 deep link 的平台（点击即落到签到页，无需指路）。
     /// scheme 来自公开抓包库，均为官方活动页结构；若个别活动下线，openApp 会自动降级网页。
     static let directIDs: Set<String> = [
-        "jd", "smzdm", "taobao", "alipay", "pdd", "meituan", "eleme", "weibo",
+        "jd", "smzdm", "taobao", "alipay", "pdd", "eleme", "weibo",
         "iqiyi", "youku", "tencentvideo", "gaode", "unionpay", "jdjr", "ccblife", "ccb",
-        "tmall", "dewu", "ximalaya", "icbc", "cmb", "aliyundrive", "miyoushe",
-        "baidupanet", "ucbrowser", "vipshop", "kuaishou", "baidumap", "fliggy", "cainiao"
+        "dewu", "ximalaya", "icbc", "cmb", "aliyundrive", "miyoushe",
+        "baidupanet", "ucbrowser", "kuaishou", "baidumap", "fliggy", "cainiao"
     ]
 
     static func isDirect(_ p: SignPlatform) -> Bool { directIDs.contains(p.id) }
@@ -26,7 +26,6 @@ enum SignGuide {
         "alipay": "我的 → 支付宝会员 → 签到领积分",
         "pdd": "个人中心 → 每日签到 → 领现金券",
         "xianyu": "我的 → 做任务领闲鱼币 → 签到",
-        "meituan": "我的 → 会员中心 → 每日签到",
         "eleme": "我的 → 会员 → 吃货豆签到",
         "douyin": "我的 → 任务中心 → 每日签到领金币",
         "weibo": "我 → 签到打卡",
@@ -45,7 +44,6 @@ enum SignGuide {
         "ctrip": "我的 → 会员中心 → 签到领积分",
         "qunar": "我的 → 会员中心 → 签到领券",
         "fliggy": "我的 → 飞猪会员 → 签到领里程",
-        "vipshop": "我的 → 会员中心 → 每日签到",
         "suning": "我的 → 会员 → 签到领券",
         "jdhealth": "我的 → 签到领健康豆",
         "12306": "我的 → 铁路会员 → 签到领积分",
@@ -54,7 +52,6 @@ enum SignGuide {
         "toutiao": "我的 → 福利中心 → 签到领金币",
         "douyinlite": "我的 → 去赚钱 → 签到领金币",
         "fanqie": "我的 → 福利 → 签到看书领金币",
-        "tmall": "我的淘宝 → 天猫积分 → 签到",
         "dewu": "我的 → 会员中心 → 每日签到",
         "dianping": "我的 → 会员中心 → 签到领积分",
         "hellobike": "我的 → 奖励金 → 签到领骑行券",
