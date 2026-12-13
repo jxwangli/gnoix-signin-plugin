@@ -37,8 +37,16 @@ struct SignInSettingsView: View {
                 }
 
                 Section("关于") {
-                    Text("轻简签到 v1.0.0 · 只送到签到门口，不碰账号密码，不做代签。")
+                    LabeledContent("当前版本", value: "v1.1.4")
+                    Text("只送到签到门口，不碰账号密码，不做代签。")
                         .font(.caption).foregroundColor(.secondary)
+                }
+
+                Section("检查更新") {
+                    Text("请在 Gnoix「设置 → 插件管理」点右上角刷新按钮检查更新；有新版本会显示「更新」，点它即可自动下载安装，无需手动导入插件包。")
+                        .font(.caption).foregroundColor(.secondary)
+                    Text("本插件已配置 updateURL（GitHub Releases），宿主会自动比对版本号。")
+                        .font(.caption2).foregroundColor(.secondary)
                 }
             }
             .navigationTitle("签到设置")
