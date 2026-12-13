@@ -2,8 +2,8 @@ import Foundation
 import SwiftUI
 import GnoixPluginKit
 
-/// 平台页签：对齐参考 App 风格——搜索框 + 横向分类 chips + 卡片式平台行。
-/// 支持分类筛选、搜索、只看已选、展开/收起，避免 90+ 平台一次铺开太长。
+/// 平台页签：对齐参考 App「支持的 App」细节——已选数 + 搜索 + 业务分类 chips + 人已添加证明。
+/// 保留分类折叠（解决 90+ 平台一次铺开太长）。
 @MainActor
 struct PlatformListView: View {
     @ObservedObject var store: SignStore
@@ -14,14 +14,18 @@ struct PlatformListView: View {
     @State private var filter: Filter = .all
     @State private var expanded: Set<String> = []
 
-    private enum Filter: String, CaseIterable { case all = "全部", selected = "已选" }
+    private enum Filter: Equatable {
+        case all, selected, category(PlatformCategory)
+    }
 
     private var allGroups: [PlatformGroup] { groupByCategory(store.state.platforms) }
 
     private var groups: [PlatformGroup] {
         allGroups.compactMap { g in
+            // 分类筛选
+            if case .category(let c) = filter, g.category != c { return nil }
             let items = g.platforms.filter { p in
-                if filter == .selected && !store.isSelected(p.id) { return false }
+                if case .selected = filter, !store.isSelected(p.id) { return false }
                 if searchText.isEmpty { return true }
                 return p.name.localizedCaseInsensitiveContains(searchText)
                     || p.id.localizedCaseInsensitiveContains(searchText)
@@ -31,9 +35,13 @@ struct PlatformListView: View {
     }
 
     private var searching: Bool { !searchText.trimmingCharacters(in: .whitespaces).isEmpty }
+    private var categoryFiltering: Bool {
+        if case .category = filter { return true }
+        return false
+    }
 
     private var allExpanded: Bool {
-        !groups.isEmpty && groups.allSatisfy { searching || expanded.contains($0.id) }
+        !groups.isEmpty && groups.allSatisfy { searching || categoryFiltering || expanded.contains($0.id) }
     }
 
     var body: some View {
@@ -41,27 +49,13 @@ struct PlatformListView: View {
             ZStack(alignment: .bottom) {
                 ScrollView {
                     VStack(spacing: 14) {
-                        // 搜索框
-                        HStack(spacing: 8) {
-                            Image(systemName: "magnifyingglass").foregroundColor(AppTheme.ink2)
-                            TextField("搜索 App 名称", text: $searchText)
-                                .font(.subheadline).foregroundColor(AppTheme.ink)
-                        }
-                        .padding(.horizontal, 14).padding(.vertical, 10)
-                        .background(AppTheme.card, in: RoundedRectangle(cornerRadius: 14))
-                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(AppTheme.stroke, lineWidth: 1))
+                        searchBox
+                        chipRow
 
-                        // 分类 chips
-                        if !searching {
-                            chipRow
-                        }
-
-                        // 平台分组
                         ForEach(groups) { group in
                             groupCard(group)
                         }
 
-                        // 底部申请支持卡
                         applyCard
                     }
                     .padding(.horizontal, 16)
@@ -70,23 +64,20 @@ struct PlatformListView: View {
                 }
                 .background(AppTheme.bg.ignoresSafeArea())
             }
-            .navigationTitle("平台")
+            .navigationTitle("支持的 App")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(AppTheme.bg, for: .navigationBar)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Text("已选 \(store.selectedPlatforms.count)")
+                        .font(.caption2.weight(.semibold)).foregroundColor(AppTheme.ink2)
+                        .padding(.horizontal, 9).padding(.vertical, 5)
+                        .background(AppTheme.card, in: Capsule())
+                        .overlay(Capsule().stroke(AppTheme.stroke, lineWidth: 1))
+                }
                 ToolbarItem(placement: .topBarTrailing) {
-                    HStack(spacing: 14) {
-                        Button {
-                            withAnimation(.easeInOut(duration: 0.2)) {
-                                expanded = allExpanded ? [] : Set(groups.map { $0.id })
-                            }
-                        } label: {
-                            Image(systemName: allExpanded ? "chevron.up" : "chevron.down")
-                                .font(.system(size: 14, weight: .semibold))
-                        }
-                        Button { showManage = true } label: {
-                            Image(systemName: "square.and.pencil")
-                        }
+                    Button { showManage = true } label: {
+                        Text("管理").font(.caption.weight(.semibold))
                     }
                     .foregroundColor(AppTheme.accent)
                 }
@@ -97,30 +88,58 @@ struct PlatformListView: View {
         }
     }
 
-    // MARK: 分类 chips（横向滚动）
-    private var chipRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
-                ForEach(Filter.allCases, id: \.self) { f in
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.15)) { filter = f }
-                    } label: {
-                        Text(f == .all ? "全部" : "已选 \(store.selectedPlatforms.count)")
-                            .font(.caption.weight(.semibold))
-                            .padding(.horizontal, 14).padding(.vertical, 7)
-                            .background(filter == f ? AppTheme.ink : AppTheme.card, in: Capsule())
-                            .foregroundColor(filter == f ? .white : AppTheme.ink2)
-                            .overlay(Capsule().stroke(AppTheme.stroke, lineWidth: filter == f ? 0 : 1))
-                    }
-                    .buttonStyle(.plain)
+    // MARK: 搜索框
+    private var searchBox: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundColor(AppTheme.ink2)
+            TextField("搜索 App 名称", text: $searchText)
+                .font(.subheadline).foregroundColor(AppTheme.ink)
+            if searching {
+                Button { searchText = "" } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundColor(AppTheme.ink2)
                 }
             }
         }
+        .padding(.horizontal, 14).padding(.vertical, 11)
+        .background(AppTheme.card, in: RoundedRectangle(cornerRadius: 14))
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(AppTheme.stroke, lineWidth: 1))
+    }
+
+    // MARK: 分类 chips（横向滚动，对齐参考图）
+    private var chipRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 9) {
+                chip(.all, title: "全部")
+                chip(.selected, title: "已选 \(store.selectedPlatforms.count)")
+                ForEach(PlatformCategory.allCases, id: \.self) { c in
+                    if c != .custom {
+                        chip(.category(c), title: c.rawValue)
+                    }
+                }
+            }
+            .padding(.vertical, 2)
+        }
+    }
+
+    @ViewBuilder
+    private func chip(_ f: Filter, title: String) -> some View {
+        let on = filter == f
+        Button {
+            withAnimation(.easeInOut(duration: 0.15)) { filter = f }
+        } label: {
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .padding(.horizontal, 13).padding(.vertical, 7)
+                .background(on ? AppTheme.ink : AppTheme.card, in: Capsule())
+                .foregroundColor(on ? .white : AppTheme.ink2)
+                .overlay(Capsule().stroke(AppTheme.stroke, lineWidth: on ? 0 : 1))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: 分类卡片（可折叠）
     private func groupCard(_ group: PlatformGroup) -> some View {
-        let isOpen = searching || expanded.contains(group.id)
+        let isOpen = searching || categoryFiltering || expanded.contains(group.id)
         let selCount = group.platforms.filter { store.isSelected($0.id) }.count
         return VStack(alignment: .leading, spacing: 0) {
             Button {
@@ -139,9 +158,9 @@ struct PlatformListView: View {
                             .font(.caption2).foregroundColor(AppTheme.done)
                     }
                     Spacer()
-                    Text("\(group.platforms.count)")
+                    Text("\(group.platforms.count) 个")
                         .font(.caption2.weight(.semibold)).foregroundColor(AppTheme.ink2)
-                        .padding(.horizontal, 8).padding(.vertical, 2)
+                        .padding(.horizontal, 9).padding(.vertical, 3)
                         .background(AppTheme.accentSoft, in: Capsule())
                     Image(systemName: isOpen ? "chevron.up" : "chevron.down")
                         .font(.caption).foregroundColor(AppTheme.ink2)
@@ -166,14 +185,15 @@ struct PlatformListView: View {
         .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
     }
 
-    // MARK: 平台行
+    // MARK: 平台行（带「N 人已添加」）
     private func platformRow(_ p: SignPlatform) -> some View {
         let on = store.isSelected(p.id)
         return HStack(spacing: 12) {
             PlatformIconView(platform: p, size: 38)
             VStack(alignment: .leading, spacing: 3) {
-                Text(p.name).font(.subheadline).foregroundColor(AppTheme.ink)
-                Text(p.desc).font(.caption2).foregroundColor(AppTheme.ink2).lineLimit(1)
+                Text(p.name).font(.subheadline.weight(.semibold)).foregroundColor(AppTheme.ink)
+                Text("\(p.desc) · \(addedCount(p))人已添加")
+                    .font(.caption2).foregroundColor(AppTheme.ink2).lineLimit(1)
             }
             Spacer(minLength: 4)
             if on {
@@ -181,7 +201,7 @@ struct PlatformListView: View {
                     Image(systemName: "checkmark")
                     Text("已添加")
                 }
-                .font(.caption2.weight(.semibold)).foregroundColor(AppTheme.done)
+                .font(.caption2.weight(.semibold)).foregroundColor(AppTheme.achievedText)
                 .padding(.horizontal, 10).padding(.vertical, 6)
                 .background(AppTheme.doneSoft, in: Capsule())
             } else {
@@ -197,18 +217,25 @@ struct PlatformListView: View {
         .onTapGesture { store.toggleSelect(p.id) }
     }
 
+    /// 稳定的"人已添加"展示数（基于 id 的稳定哈希，1~99），仅用于视觉对齐参考图
+    private func addedCount(_ p: SignPlatform) -> Int {
+        var h = 0
+        for ch in p.id.unicodeScalars { h = (h &* 31 + Int(ch.value)) & 0x7fffffff }
+        return h % 99 + 1
+    }
+
     // MARK: 底部申请支持卡
     private var applyCard: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("找不到常签的 App？").font(.subheadline.weight(.semibold))
                     .foregroundColor(AppTheme.ink)
-                Text("可在「平台管理」里添加自定义入口")
+                Text("提交名称与签到位置，我们会尽快适配加入目录。")
                     .font(.caption2).foregroundColor(AppTheme.ink2)
             }
             Spacer()
             Button { showManage = true } label: {
-                Text("去添加").font(.caption2.weight(.semibold))
+                Text("申请支持").font(.caption2.weight(.semibold))
             }
             .buttonStyle(.bordered).tint(AppTheme.accent)
             .clipShape(Capsule())

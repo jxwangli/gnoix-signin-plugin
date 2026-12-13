@@ -17,21 +17,63 @@ struct SignInSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // 提醒卡：顶部猫咪 + 说明 + 开关 + 预设胶囊 + 自定义
                 Section {
-                    Toggle("开启提醒", isOn: $remindEnabled)
-                        .tint(AppTheme.accent)
-                    // 预设时间胶囊
+                    HStack {
+                        Spacer()
+                        Text("🐱").font(.system(size: 38))
+                    }
+                    .padding(.bottom, -6)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack {
+                            Text("每日定时提醒").font(.system(size: 18, weight: .bold))
+                                .foregroundColor(AppTheme.ink)
+                            Spacer()
+                            Toggle("", isOn: $remindEnabled).tint(AppTheme.accent)
+                                .labelsHidden()
+                        }
+                        Text("修改后立即生效，按手机当地时间每天提醒一次。")
+                            .font(.caption).foregroundColor(AppTheme.ink2)
+                    }
+                    .padding(.bottom, 4)
+
                     HStack(spacing: 8) {
                         presetChip("早八通勤", time: "08:30")
                         presetChip("午休顺手", time: "12:30")
                         presetChip("睡前防漏", time: "21:30")
                     }
                     .padding(.vertical, 4)
-                    DatePicker("自定义时间", selection: $remindTime, displayedComponents: .hourAndMinute)
-                    Text("到点若清单未签完会弹通知。iOS 后台定时可能有延迟，重要签到建议配合系统「提醒事项」兜底。")
-                        .font(.caption).foregroundColor(AppTheme.ink2)
-                } header: {
-                    Text("每日定时提醒")
+
+                    HStack {
+                        Text("自定义时间").font(.subheadline).foregroundColor(AppTheme.ink)
+                        Spacer()
+                        DatePicker("", selection: $remindTime, displayedComponents: .hourAndMinute)
+                            .labelsHidden()
+                            .background(AppTheme.accentSoft, in: Capsule())
+                    }
+                }
+
+                // 通知预览卡
+                Section {
+                    HStack(alignment: .top, spacing: 12) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 10).fill(AppTheme.iconYellow)
+                            Image(systemName: "checkmark").font(.system(size: 18, weight: .bold))
+                                .foregroundColor(.white)
+                        }
+                        .frame(width: 36, height: 36)
+                        VStack(alignment: .leading, spacing: 3) {
+                            HStack {
+                                Text("轻松签到 · 通知预览").font(.subheadline.weight(.semibold))
+                                    .foregroundColor(AppTheme.ink)
+                                Spacer()
+                                Text("00:00").font(.caption2).foregroundColor(AppTheme.ink2)
+                            }
+                            Text("喵～今天还有签到没领完，花 30 秒顺手打个卡吧！")
+                                .font(.caption).foregroundColor(AppTheme.ink2)
+                        }
+                    }
                 }
 
                 Section("云端链接") {
@@ -48,7 +90,7 @@ struct SignInSettingsView: View {
                 }
 
                 Section("关于") {
-                    LabeledContent("当前版本", value: "v1.1.9")
+                    LabeledContent("当前版本", value: "v1.1.10")
                     Text("只送到签到门口，不碰账号密码，不做代签。")
                         .font(.caption).foregroundColor(.secondary)
                 }
@@ -64,11 +106,20 @@ struct SignInSettingsView: View {
                         .font(.caption2).foregroundColor(.secondary)
                 }
             }
-            .navigationTitle("我的")
+            .navigationTitle("签到提醒")
             .navigationBarTitleDisplayMode(.inline)
             .scrollContentBackground(.hidden)
             .background(AppTheme.bg.ignoresSafeArea())
             .tint(AppTheme.accent)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Text("自动保存").font(.caption2.weight(.semibold))
+                        .foregroundColor(AppTheme.achievedText)
+                        .padding(.horizontal, 10).padding(.vertical, 5)
+                        .background(AppTheme.card, in: Capsule())
+                        .overlay(Capsule().stroke(AppTheme.stroke, lineWidth: 1))
+                }
+            }
             .onChange(of: remindEnabled) { _ in saveSettings() }
             .onChange(of: remindTime) { _ in saveSettings() }
             .onChange(of: cloudURL) { _ in saveSettings() }
@@ -150,7 +201,7 @@ struct SignInSettingsView: View {
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.9"
+                    let current = "1.1.10"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {

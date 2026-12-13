@@ -20,6 +20,14 @@ enum AppTheme {
     /// 已签/成功绿
     static let done = Color(hex: "7FA05A")
     static let doneSoft = Color(hex: "E7EFDC")
+    /// 顶部图标亮黄底（对齐参考 App 的 ✅ 方块）
+    static let iconYellow = Color(hex: "F5C842")
+    /// 顶部图标黄底描边
+    static let iconYellowStroke = Color(hex: "E8B62F")
+    /// 达成标签深青绿
+    static let achievedText = Color(hex: "5B7A55")
+    /// 签完卡片浅绿底
+    static let doneCard = Color(hex: "EAF1E2")
     /// 大圆角
     static let radius: CGFloat = 18
 }
