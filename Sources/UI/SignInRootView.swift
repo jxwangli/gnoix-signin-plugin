@@ -80,7 +80,7 @@ struct SignInRootView: View {
             }
             .sheet(isPresented: $showSettings) { SignInSettingsView(store: store) }
             .sheet(isPresented: $showPlatformManage) { PlatformManageView(store: store) }
-            .onChange(of: scenePhase) { _, phase in
+            .onChange(of: scenePhase) { phase in
                 if phase == .active { store.ensureToday() }
             }
             .onAppear {
@@ -194,7 +194,7 @@ struct SignInRootView: View {
     }
 
     private func startRelay() {
-        relayQueue = store.selected.filter { !store.isSigned($0.id) }.map { $0.id }
+        relayQueue = store.selectedPlatforms.filter { !store.isSigned($0.id) }.map { $0.id }
         guard !relayQueue.isEmpty else { return }
         relayIndex = 0
         relayActive = true
