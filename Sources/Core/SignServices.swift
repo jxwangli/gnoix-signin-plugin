@@ -54,6 +54,28 @@ enum SignServices {
         center.add(req, withCompletionHandler: nil)
     }
 
+    /// 检查插件更新：读取 GitHub Releases latest，返回最新版本号。
+    /// 与宿主 PluginUpdateService 用同一接口，便于在插件内自证更新通道是否通畅。
+    static func checkUpdate(completion: @escaping (Result<String, Error>) -> Void) {
+        let url = URL(string: "https://api.github.com/repos/jxwangli/gnoix-signin-plugin/releases/latest")!
+        var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        req.setValue("GnoixPluginUpdater/1.0", forHTTPHeaderField: "User-Agent")
+        req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        URLSession.shared.dataTask(with: req) { data, _, err in
+            if let err = err { completion(.failure(err)); return }
+            guard let data = data,
+                  let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+                  let tag = obj["tag_name"] as? String else {
+                completion(.failure(NSError(domain: "signin", code: -3,
+                    userInfo: [NSLocalizedDescriptionKey: "解析更新信息失败"])))
+                return
+            }
+            let ver = tag.replacingOccurrences(of: "^[vV]", with: "", options: .regularExpression)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            completion(.success(ver))
+        }.resume()
+    }
+
     /// 拉取云端链接配置：[{"id":"jd","scheme":"...","web":"..."}]
     static func fetchCloudLinks(urlString: String, completion: @escaping (Result<[[String: String]], Error>) -> Void) {
         guard let url = URL(string: urlString) else {
