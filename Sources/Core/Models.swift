@@ -102,6 +102,11 @@ enum BuiltinPlatforms {
                      scheme:"dtxuexi://appclient/page/link?url=https%3A%2F%2Fstudy.xuexi.cn%2Fapp%2Findex.html%3Fdd_func_wk%3Dtrue%26dd_load_failed_navibar_visible%3Dtrue%26showmenu%3Dfalse%26dd_full_screen%3Dtrue%26pre_page%3Dshare%23%2Fpoint&xuexi_source=10031&xuexi_subsource=10031_1", web:"https://www.xuexi.cn/", desc:"签到领积分"),
         SignPlatform(id:"ddxq", name:"叮咚买菜", emoji:"🥬", colorHex:"E8F5E9",
                      scheme:"ddxq://web?url=https%3A%2F%2Factivity.m.ddxq.mobi%2F%23%2Fpoints%3Fis_nav_hide%3Dtrue%26s%3Dwidget", web:"https://www.ddxq.mobi/", desc:"签到领积分"),
+        // v1.1.30 新增：重新按scheme语义核查补入（上轮误用沙箱渲染判定排除）
+        SignPlatform(id:"xiaodigu", name:"小底盘", emoji:"📍", colorHex:"E8F0FF",
+                     scheme:"xiaodigu://pagejump?jump_url=https://app.xiaodigu.cn/mag/sign/v1/sign/view", web:"https://www.xiaodigu.cn/", desc:"每日签到领积分"),
+        SignPlatform(id:"changan", name:"长安汽车", emoji:"🚗", colorHex:"E8EEFF",
+                     scheme:"mosproject.vw://webpage?needlogin=false&url=https://mweb.mos.csvw.com/mos-mweb/app-misc/#/taskCenter", web:"https://www.changan.com.cn/", desc:"任务中心签到"),
     ]
 
     static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "pdd", "alipay"]
@@ -193,7 +198,8 @@ enum PlatformCategory: String, CaseIterable {
         "picacomic":.video,
         // —— v1.1.29 新增 ——
         "mgtv":.video, "qqreader":.info, "dotao":.shopping, "douyin":.video,
-        "starrail":.info, "aliyun":.utility, "xuexi":.info, "ddxq":.life
+        "starrail":.info, "aliyun":.utility, "xuexi":.info, "ddxq":.life,
+        "xiaodigu":.life, "changan":.utility
     ]
 
     /// 分类展示图标（SF Symbols）
