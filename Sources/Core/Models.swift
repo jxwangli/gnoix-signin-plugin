@@ -253,10 +253,39 @@ enum BuiltinPlatforms {
         SignPlatform(id:"miyoushe", name:"米游社", emoji:"🎮", colorHex:"E6F0FF",
                      scheme:"mihoyo://", web:"https://www.miyoushe.com/", desc:"社区签到领米游币"),
         SignPlatform(id:"damai", name:"大麦", emoji:"🎫", colorHex:"FFECEC",
-                     scheme:"damai://", web:"https://www.damai.cn/", desc:"签到领积分/优惠")
+                     scheme:"damai://", web:"https://www.damai.cn/", desc:"签到领积分/优惠"),
+        // —— v1.1.19 GitHub权威签到清单交叉核对补充 ——
+        SignPlatform(id:"tieba", name:"百度贴吧", emoji:"🗣️", colorHex:"E6F0FF",
+                     scheme:"com.baidu.tieba://", web:"https://tieba.baidu.com/", desc:"贴吧每日签到领经验"),
+        SignPlatform(id:"wps", name:"WPS Office", emoji:"📄", colorHex:"E6F0FF",
+                     scheme:"KingsoftOfficeApp://", web:"https://www.wps.cn/", desc:"签到领会员天数"),
+        SignPlatform(id:"cloud189", name:"天翼云盘", emoji:"☁️", colorHex:"E6F4FF",
+                     scheme:"", web:"https://cloud.189.cn/", desc:"签到领空间/抽奖"),
+        SignPlatform(id:"duokan", name:"多看阅读", emoji:"📖", colorHex:"FFF0E0",
+                     scheme:"", web:"https://www.duokan.com/", desc:"签到领书豆"),
+        SignPlatform(id:"ireader", name:"掌阅iReader", emoji:"📚", colorHex:"FFF0E6",
+                     scheme:"iReader://", web:"https://www.ireader.com/", desc:"签到领书券"),
+        SignPlatform(id:"wzyd", name:"王者营地", emoji:"🎮", colorHex:"ECECFA",
+                     scheme:"", web:"https://www.gametalk.com/", desc:"每日签到领礼包"),
+        SignPlatform(id:"mimotion", name:"小米运动", emoji:"🏃", colorHex:"E6F0FF",
+                     scheme:"", web:"https://www.mi.com/", desc:"运动刷步签到"),
+        SignPlatform(id:"oneplus", name:"一加社区", emoji:"➕", colorHex:"EAF0FF",
+                     scheme:"", web:"https://www.oneplusbbs.com/", desc:"论坛每日签到"),
+        SignPlatform(id:"meizu", name:"魅族社区", emoji:"💬", colorHex:"E6F0FF",
+                     scheme:"", web:"https://bbs.meizu.cn/", desc:"社区签到领积分"),
+        SignPlatform(id:"heyTap", name:"欢太商城", emoji:"🛍️", colorHex:"FFF0E0",
+                     scheme:"", web:"https://www.opposhop.cn/", desc:"签到领积分"),
+        SignPlatform(id:"v2ex", name:"V2EX", emoji:"💬", colorHex:"ECECFA",
+                     scheme:"", web:"https://www.v2ex.com/", desc:"签到领铜币"),
+        SignPlatform(id:"csdn", name:"CSDN", emoji:"💻", colorHex:"FFECEC",
+                     scheme:"", web:"https://www.csdn.net/", desc:"每日签到抽奖"),
+        SignPlatform(id:"pojie", name:"吾爱破解", emoji:"🔓", colorHex:"FFF0E0",
+                     scheme:"", web:"https://www.52pojie.cn/", desc:"签到领吾爱币"),
+        SignPlatform(id:"picacomic", name:"哔咔漫画", emoji:"📖", colorHex:"FFE8EC",
+                     scheme:"", web:"https://www.picacomic.com/", desc:"签到领成长值")
     ]
 
-static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd", "xianyu"]
+    static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd", "xianyu"]
 
     static func todayString() -> String {
         let d = Date()
@@ -328,7 +357,21 @@ enum PlatformCategory: String, CaseIterable {
         "aliyundrive":.cloud, "youdaonote":.cloud,
         "kgqq":.video, "acfun":.video,
         "xiaomiyoupin":.shopping, "damai":.life,
-        "miyoushe":.info
+        "miyoushe":.info,
+        "tieba":.info,
+        "wps":.utility,
+        "cloud189":.cloud,
+        "duokan":.info,
+        "ireader":.info,
+        "wzyd":.video,
+        "mimotion":.life,
+        "oneplus":.info,
+        "meizu":.info,
+        "heyTap":.shopping,
+        "v2ex":.info,
+        "csdn":.info,
+        "pojie":.info,
+        "picacomic":.video
     ]
 
     /// 分类展示图标（SF Symbols）
