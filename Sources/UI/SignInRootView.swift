@@ -241,10 +241,10 @@ struct SignInRootView: View {
         return lines.joined(separator: "\n")
     }
 
-    // MARK: 清单行（单个状态胶囊，对齐参考图）
+    // MARK: 清单行（跳转 + 手动确认，不自动打勾）
     private func todayRow(_ p: SignPlatform) -> some View {
         let signed = store.isSigned(p.id)
-        return HStack(spacing: 12) {
+        return HStack(spacing: 10) {
             PlatformIconView(platform: p, size: 42)
 
             VStack(alignment: .leading, spacing: 3) {
@@ -253,31 +253,33 @@ struct SignInRootView: View {
                 Text(SignGuide.guide(for: p)).font(.caption2).foregroundColor(AppTheme.ink2)
                     .lineLimit(2)
             }
-            Spacer(minLength: 4)
+            Spacer(minLength: 2)
 
-            HStack(spacing: 4) {
-                if signed {
-                    Image(systemName: "checkmark").font(.system(size: 12, weight: .bold))
-                }
-                Text(signed ? "已签" : "去签到")
-                    .font(.caption2.weight(.semibold))
+            // 手动确认圈：真正签到完成后由用户点一下，不再点跳转就自动打勾
+            Button { _ = markSigned(p.id) } label: {
+                Image(systemName: signed ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 22))
+                    .foregroundColor(signed ? AppTheme.done : AppTheme.ink2)
             }
-            .foregroundColor(signed ? AppTheme.achievedText : AppTheme.accent)
-            .padding(.horizontal, 14).padding(.vertical, 7)
-            .background(signed ? AppTheme.doneSoft : AppTheme.accentSoft, in: Capsule())
-            .contentShape(Capsule())
-            .onTapGesture {
-                if signed {
-                    _ = markSigned(p.id)   // 取消已签
-                } else {
-                    SignServices.openApp(p) // 去签到（跳转，内部含网页兜底）
-                    if markSigned(p.id) { feedback("\(p.name) 签到完成 ✓") }
+            .buttonStyle(.plain)
+            .frame(width: 26, height: 26)
+            .contentShape(Rectangle())
+
+            // 跳转胶囊：只负责唤起 App / 打开网页，不改变已签状态
+            Text("去签到")
+                .font(.caption2.weight(.semibold))
+                .foregroundColor(AppTheme.accent)
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .background(AppTheme.accentSoft, in: Capsule())
+                .contentShape(Capsule())
+                .onTapGesture {
+                    SignServices.openApp(p)
+                    feedback("已打开\(p.name)，签好后点左边 ✓ 确认")
                 }
-            }
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
         .background(cardBackground)
-        .opacity(signed ? 0.8 : 1)
+        .opacity(signed ? 0.72 : 1)
     }
 
     private var cardBackground: some View {

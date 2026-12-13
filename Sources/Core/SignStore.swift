@@ -20,9 +20,20 @@ final class SignStore: ObservableObject {
                 decoded.date = BuiltinPlatforms.todayString()
                 decoded.signed = []
             }
-            // 版本升级补齐内置平台
+            // 版本升级对齐内置库：
+            // 1) 补齐新增的内置平台
             for b in BuiltinPlatforms.all where !decoded.platforms.contains(where: { $0.id == b.id }) {
                 decoded.platforms.append(b)
+            }
+            // 2) 移除已下架的内置平台（非自定义、且不在最新内置库中），
+            //    同时从选中/已签中清掉，避免"假签到"残留
+            let builtinIDs = Set(BuiltinPlatforms.all.map { $0.id })
+            let obsolete = decoded.platforms.filter { !$0.isCustom && !builtinIDs.contains($0.id) }.map { $0.id }
+            if !obsolete.isEmpty {
+                let dead = Set(obsolete)
+                decoded.platforms.removeAll { dead.contains($0.id) }
+                decoded.selected.removeAll { dead.contains($0) }
+                decoded.signed.removeAll { dead.contains($0) }
             }
             self.state = decoded
         } else {
