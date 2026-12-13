@@ -30,7 +30,7 @@ struct SignInRootView: View {
                 List {
                     Section {
                         progressCard
-                            .listRowInsets(EdgeInsets())
+                            .listRowInsets(EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12))
                             .listRowBackground(Color.clear)
                     }
 
@@ -51,22 +51,6 @@ struct SignInRootView: View {
                         Text("只负责把您送到签到页门口，最后一下请自己点。不碰账号密码，不会黑号。")
                     }
 
-                    Section {
-                        NavigationLink {
-                            PlatformListView(store: store, theme: theme)
-                        } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: "square.grid.2x2.fill")
-                                    .foregroundColor(theme.accentColor)
-                                    .frame(width: 26)
-                                Text("全部平台 · \(store.state.platforms.count) 个")
-                                Spacer()
-                                Text("管理 >").font(.caption).foregroundColor(.secondary)
-                            }
-                        }
-                    } header: {
-                        Text("平台")
-                    }
                 }
                 .listStyle(.insetGrouped)
 
@@ -122,9 +106,8 @@ struct SignInRootView: View {
             }
             .frame(height: 6)
         }
-        .padding(16)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemBackground)))
-        .padding(.horizontal, 16)
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color(.secondarySystemBackground)))
     }
 
     // MARK: 今日清单行

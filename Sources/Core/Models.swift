@@ -311,6 +311,24 @@ enum PlatformCategory: String, CaseIterable {
         "keep":.life, "moji":.utility, "pingan":.bank
     ]
 
+    /// 分类展示图标（SF Symbols）
+    var icon: String {
+        switch self {
+        case .shopping: return "cart.fill"
+        case .fresh:    return "leaf.fill"
+        case .life:     return "house.fill"
+        case .finance:  return "yuan.sign.circle.fill"
+        case .bank:     return "building.columns.fill"
+        case .video:    return "play.rectangle.fill"
+        case .info:     return "newspaper.fill"
+        case .travel:   return "airplane"
+        case .cloud:    return "cloud.fill"
+        case .utility:  return "bolt.fill"
+        case .other:    return "ellipsis.circle.fill"
+        case .custom:   return "star.fill"
+        }
+    }
+
     static func of(_ p: SignPlatform) -> PlatformCategory {
         if p.isCustom { return .custom }
         return idMap[p.id] ?? .other
