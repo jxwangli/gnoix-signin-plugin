@@ -78,6 +78,16 @@ final class SignStore: ObservableObject {
     }
 
     func persist() {
+        // 写盘前最后一道清洗：运行期也可能因 addPlatform 等产生重复 id，
+        // 一次性洗掉并同步 selected/signed，避免下次读取时再触发 ForEach 崩溃。
+        var seen = Set<String>()
+        let unique = state.platforms.filter { seen.insert($0.id).inserted }
+        if unique.count != state.platforms.count {
+            state.platforms = unique
+            let valid = Set(unique.map { $0.id })
+            state.selected = state.selected.filter { valid.contains($0) }
+            state.signed = state.signed.filter { valid.contains($0) }
+        }
         guard let data = try? JSONEncoder().encode(state),
               let raw = String(data: data, encoding: .utf8) else { return }
         prefs.set(raw, forKey: prefKey)
@@ -85,6 +95,15 @@ final class SignStore: ObservableObject {
 
     // MARK: - 查询
     func platform(id: String) -> SignPlatform? { state.platforms.first { $0.id == id } }
+
+    /// 全局唯一的平台列表。平台页/平台管理页的 ForEach 必须用这个，
+    /// 而不是直接用 state.platforms——旧版本升降级可能残留重复 id，
+    /// SwiftUI ForEach 遇到重复 id 会在视图构建时抛异常（打开平台页即闪退）。
+    var uniquePlatforms: [SignPlatform] {
+        var seen = Set<String>()
+        return state.platforms.filter { seen.insert($0.id).inserted }
+    }
+
     var selectedPlatforms: [SignPlatform] {
         // 双保险：即便 state.selected 因旧数据含重复 id，也在这里去重，
         // 保证 ForEach(sortedSelected) 的 id 唯一，杜绝视图构建时崩溃。

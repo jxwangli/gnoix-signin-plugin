@@ -12,7 +12,7 @@ struct PlatformManageView: View {
     var body: some View {
         NavigationStack {
             List {
-                ForEach(groupByCategory(store.state.platforms)) { group in
+                ForEach(groupByCategory(store.uniquePlatforms)) { group in
                     Section {
                         ForEach(group.platforms) { p in
                             HStack(spacing: 12) {

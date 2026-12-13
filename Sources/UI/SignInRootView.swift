@@ -229,7 +229,8 @@ struct SignInRootView: View {
                 .background(cardBackground)
             } else {
                 VStack(spacing: 10) {
-                    ForEach(sortedSelected) { p in
+                    // 用下标做 id：杜绝历史脏数据重复 id 导致 ForEach 崩溃。
+                    ForEach(Array(sortedSelected.enumerated()), id: \.offset) { _, p in
                         todayRow(p)
                     }
                 }

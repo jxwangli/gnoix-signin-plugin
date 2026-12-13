@@ -13,7 +13,7 @@ private struct SignCardStyle: ViewModifier {
 }
 
 /// 设置页（精简版）：只保留真正有用的「每日提醒 / 版本 / 检查更新」。
-/// v1.1.34：删掉凑数的通知预览、数据说明、云端链接；用最保守的自绘固定色，
+/// v1.1.35：删掉凑数的通知预览、数据说明、云端链接；用最保守的自绘固定色，
 /// 不注入 colorScheme environment、不用新版 DatePicker 样式，规避宿主主题冲突闪退。
 @MainActor
 struct SignInSettingsView: View {
@@ -107,7 +107,7 @@ struct SignInSettingsView: View {
             HStack {
                 Text("当前版本").foregroundColor(AppTheme.ink)
                 Spacer()
-                Text("v1.1.34").foregroundColor(AppTheme.ink2)
+                Text("v1.1.35").foregroundColor(AppTheme.ink2)
             }
             Text("只送到签到门口，不碰账号密码，不做代签。")
                 .font(.caption).foregroundColor(AppTheme.ink2)
@@ -173,7 +173,7 @@ struct SignInSettingsView: View {
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.34"
+                    let current = "1.1.35"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {

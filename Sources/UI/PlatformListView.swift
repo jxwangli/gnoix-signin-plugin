@@ -18,7 +18,7 @@ struct PlatformListView: View {
         case all, selected, category(PlatformCategory)
     }
 
-    private var allGroups: [PlatformGroup] { groupByCategory(store.state.platforms) }
+    private var allGroups: [PlatformGroup] { groupByCategory(store.uniquePlatforms) }
 
     private var groups: [PlatformGroup] {
         allGroups.compactMap { g in
@@ -172,9 +172,10 @@ struct PlatformListView: View {
             if isOpen {
                 Divider().background(AppTheme.stroke)
                 VStack(spacing: 0) {
-                    ForEach(group.platforms) { p in
+                    // 用下标做 id：即便历史脏数据导致 platform.id 重复，ForEach 也绝不崩。
+                    ForEach(Array(group.platforms.enumerated()), id: \.offset) { idx, p in
                         platformRow(p)
-                        if p.id != group.platforms.last?.id {
+                        if idx < group.platforms.count - 1 {
                             Divider().background(AppTheme.stroke).padding(.leading, 62)
                         }
                     }
