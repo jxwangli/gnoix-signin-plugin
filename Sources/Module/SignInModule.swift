@@ -14,7 +14,7 @@ public final class SignInModule: GnoixModule {
             title: "签到",
             iconSystemName: "checkmark.circle",
             order: 90,
-            version: "1.1.5"
+            version: "1.1.6"
         )
     }
 
@@ -33,12 +33,12 @@ public final class SignInModule: GnoixModule {
     public func makeRootView(context: GnoixModuleContext) -> AnyView {
         let s = store(for: context)
         s.ensureToday()
-        return AnyView(SignInRootView(store: s, theme: context.theme))
+        return AnyView(SignInTabView(store: s, theme: context.theme))
     }
 
+    /// 设置已并入插件内的「我的」页签，不再占用宿主的全局设置页签。
     public func makeSettingsView(context: GnoixModuleContext) -> AnyView? {
-        let s = store(for: context)
-        return AnyView(SignInSettingsView(store: s))
+        nil
     }
 
     public func moduleDidActivate() {

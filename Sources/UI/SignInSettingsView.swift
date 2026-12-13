@@ -38,7 +38,7 @@ struct SignInSettingsView: View {
                 }
 
                 Section("关于") {
-                    LabeledContent("当前版本", value: "v1.1.5")
+                    LabeledContent("当前版本", value: "v1.1.6")
                     Text("只送到签到门口，不碰账号密码，不做代签。")
                         .font(.caption).foregroundColor(.secondary)
                 }
@@ -54,20 +54,10 @@ struct SignInSettingsView: View {
                         .font(.caption2).foregroundColor(.secondary)
                 }
             }
-            .navigationTitle("签到设置")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("完成") {
-                        store.updateRemind(time: timeString(remindTime), enabled: remindEnabled)
-                        store.updateCloudURL(cloudURL)
-                        SignServices.scheduleDailyReminder(
-                            time: timeString(remindTime), enabled: remindEnabled,
-                            remaining: store.remaining
-                        )
-                        dismiss()
-                    }
-                }
-            }
+            .navigationTitle("我的")
+            .onChange(of: remindEnabled) { _ in saveSettings() }
+            .onChange(of: remindTime) { _ in saveSettings() }
+            .onChange(of: cloudURL) { _ in saveSettings() }
             .overlay(alignment: .bottom) {
                 if let toast = toast {
                     Text(toast).font(.subheadline)
@@ -108,13 +98,23 @@ struct SignInSettingsView: View {
         }
     }
 
+    /// 页签内即时保存：设置变化即生效，无需「完成」按钮
+    private func saveSettings() {
+        store.updateRemind(time: timeString(remindTime), enabled: remindEnabled)
+        store.updateCloudURL(cloudURL)
+        SignServices.scheduleDailyReminder(
+            time: timeString(remindTime), enabled: remindEnabled,
+            remaining: store.remaining
+        )
+    }
+
     private func checkUpdate() {
         updateResult = "正在检查…"
         SignServices.checkUpdate { result in
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.5"
+                    let current = "1.1.6"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {

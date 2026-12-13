@@ -9,8 +9,6 @@ struct SignInRootView: View {
     @ObservedObject var store: SignStore
     let theme: GnoixThemeProviding
 
-    @State private var showSettings = false
-    @State private var showPlatformManage = false
     @State private var relayActive = false
     @State private var relayQueue: [String] = []
     @State private var relayIndex = 0
@@ -38,7 +36,7 @@ struct SignInRootView: View {
 
                     Section {
                         if selected.isEmpty {
-                            Text("清单还是空的\n去下方「全部平台」点＋添加常用平台")
+                            Text("清单还是空的\n去「平台」页签点＋添加常用平台")
                                 .font(.subheadline).foregroundColor(.secondary)
                                 .multilineTextAlignment(.center).frame(maxWidth: .infinity)
                                 .padding(.vertical, 20)
@@ -53,18 +51,21 @@ struct SignInRootView: View {
                         Text("只负责把您送到签到页门口，最后一下请自己点。不碰账号密码，不会黑号。")
                     }
 
-                    ForEach(groupByCategory(store.state.platforms)) { group in
-                        Section {
-                            ForEach(group.platforms) { p in
-                                allRow(p)
-                            }
-                        } header: {
-                            HStack(spacing: 6) {
-                                Text(group.category.rawValue)
-                                Text("\(group.platforms.count)").font(.caption)
-                                    .foregroundColor(.secondary)
+                    Section {
+                        NavigationLink {
+                            PlatformListView(store: store, theme: theme)
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "square.grid.2x2.fill")
+                                    .foregroundColor(theme.accentColor)
+                                    .frame(width: 26)
+                                Text("全部平台 · \(store.state.platforms.count) 个")
+                                Spacer()
+                                Text("管理 >").font(.caption).foregroundColor(.secondary)
                             }
                         }
+                    } header: {
+                        Text("平台")
                     }
                 }
                 .listStyle(.insetGrouped)
@@ -85,22 +86,6 @@ struct SignInRootView: View {
                 }
             }
             .navigationTitle("签到")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button { showPlatformManage = true } label: {
-                            Label("平台管理", systemImage: "square.stack.3d.up")
-                        }
-                        Button { showSettings = true } label: {
-                            Label("设置", systemImage: "gearshape")
-                        }
-                    } label: {
-                        Image(systemName: "ellipsis.circle")
-                    }
-                }
-            }
-            .sheet(isPresented: $showSettings) { SignInSettingsView(store: store) }
-            .sheet(isPresented: $showPlatformManage) { PlatformManageView(store: store) }
             .onChange(of: scenePhase) { phase in
                 if phase == .active { store.ensureToday() }
             }
@@ -170,25 +155,6 @@ struct SignInRootView: View {
             }.buttonStyle(.plain)
         }
         .opacity(signed ? 0.55 : 1)
-    }
-
-    // MARK: 全部平台行（勾选是否加入清单）
-    private func allRow(_ p: SignPlatform) -> some View {
-        let on = store.isSelected(p.id)
-        return HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 8).fill(Color(hex: p.colorHex))
-                Text(p.emoji).font(.system(size: 18))
-            }.frame(width: 30, height: 30)
-            Text(p.name).font(.subheadline)
-            Spacer()
-            Button {
-                store.toggleSelect(p.id); refreshReminder()
-            } label: {
-                Image(systemName: on ? "checkmark.circle.fill" : "plus.circle")
-                    .foregroundColor(on ? theme.accentColor : .secondary).font(.title3)
-            }.buttonStyle(.plain)
-        }
     }
 
     // MARK: 接力浮层
