@@ -14,6 +14,7 @@ struct SignInRootView: View {
     @State private var relayIndex = 0
     @State private var toastMessage: String?
     @State private var showManage = false
+    @State private var guidePlatform: SignPlatform?
     @Environment(\.scenePhase) private var scenePhase
 
     private var selected: [SignPlatform] { store.selectedPlatforms }
@@ -76,6 +77,9 @@ struct SignInRootView: View {
             .sheet(isPresented: $showManage) {
                 PlatformManageView(store: store)
             }
+            .sheet(item: $guidePlatform) { p in
+                SignPathGuideView(platform: p)
+            }
         }
     }
 
@@ -132,7 +136,7 @@ struct SignInRootView: View {
 
                     Text(finished ? "全部签完啦！" : (total == 0 ? "先添加常用平台" : "还差 \(total - done) 项没签"))
                         .font(.system(size: 19, weight: .bold)).foregroundColor(AppTheme.ink)
-                    Text("已打开 \(done)/\(total) 个签到入口")
+                    Text("已确认 \(done)/\(total) 项 · 点「看路径」照着签")
                         .font(.caption).foregroundColor(AppTheme.ink2)
                 }
                 Spacer()
@@ -149,7 +153,7 @@ struct SignInRootView: View {
             .frame(height: 9)
 
             HStack {
-                Text(finished ? "明天见，辛苦啦" : "点右侧去签到，签完自动沉底")
+                Text(finished ? "明天见，辛苦啦" : "京东一键直达，其余点「看路径」照着签")
                     .font(.caption2).foregroundColor(AppTheme.ink2)
                 Spacer()
                 Button { startRelay() } label: {
@@ -265,16 +269,20 @@ struct SignInRootView: View {
             .frame(width: 26, height: 26)
             .contentShape(Rectangle())
 
-            // 跳转胶囊：只负责唤起 App / 打开网页，不改变已签状态
-            Text("去签到")
+            // 跳转胶囊：直达型一键唤起；指路型先弹精确路径卡
+            Text(SignGuide.isDirect(p) ? "去签到" : "看路径")
                 .font(.caption2.weight(.semibold))
                 .foregroundColor(AppTheme.accent)
                 .padding(.horizontal, 12).padding(.vertical, 7)
                 .background(AppTheme.accentSoft, in: Capsule())
                 .contentShape(Capsule())
                 .onTapGesture {
-                    SignServices.openApp(p)
-                    feedback("已打开\(p.name)，签好后点左边 ✓ 确认")
+                    if SignGuide.isDirect(p) {
+                        SignServices.openApp(p)
+                        feedback("已直达\(p.name)签到页，签好点左边 ✓ 确认")
+                    } else {
+                        guidePlatform = p
+                    }
                 }
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
@@ -304,7 +312,11 @@ struct SignInRootView: View {
                let p = store.platform(id: relayQueue[relayIndex]) {
                 HStack(spacing: 10) {
                     PlatformIconView(platform: p, size: 34)
-                    Text(p.name).font(.subheadline.weight(.semibold)).foregroundColor(AppTheme.ink)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(p.name).font(.subheadline.weight(.semibold)).foregroundColor(AppTheme.ink)
+                        Text(SignGuide.guide(for: p)).font(.caption2).foregroundColor(AppTheme.ink2)
+                            .lineLimit(2)
+                    }
                     Spacer()
                 }
             }
