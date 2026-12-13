@@ -107,11 +107,11 @@ enum BuiltinPlatforms {
                      scheme:"", web:"https://www.psbc.com/", desc:"App内签到"),
         // —— 运营商 ——
         SignPlatform(id:"cmcc", name:"中国移动", emoji:"📶", colorHex:"E6F2FF",
-                     scheme:"cmcc://", web:"https://www.10086.cn/index/", desc:"App签到领流量"),
+                     scheme:"leadeon://", web:"https://www.10086.cn/index/", desc:"App签到领流量"),
         SignPlatform(id:"unicom", name:"中国联通", emoji:"📶", colorHex:"FFF0E6",
                      scheme:"chinaunicom://", web:"https://www.10010.com/", desc:"App签到领流量"),
         SignPlatform(id:"telecom", name:"中国电信", emoji:"📶", colorHex:"EAF3FF",
-                     scheme:"ctclient://", web:"https://www.189.cn/", desc:"App签到领流量"),
+                     scheme:"ctclient://startapp/ios/open?LinkType=48", web:"https://www.189.cn/", desc:"App签到领流量"),
         // —— 汽车 / 其他 ——
         SignPlatform(id:"nio", name:"蔚来", emoji:"🚗", colorHex:"E6EEF5",
                      scheme:"", web:"https://www.nio.cn/", desc:"App社区签到"),
