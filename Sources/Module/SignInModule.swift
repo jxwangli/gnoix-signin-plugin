@@ -14,7 +14,7 @@ public final class SignInModule: GnoixModule {
             title: "签到",
             iconSystemName: "checkmark.circle",
             order: 90,
-            version: "1.1.32"
+            version: "1.1.33"
         )
     }
 

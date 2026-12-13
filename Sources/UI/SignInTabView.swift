@@ -28,10 +28,10 @@ struct SignInTabView: View {
             }
         }
         .tint(AppTheme.accent)
-        // 强制插件内部走浅色：AppTheme 是固定暖米白底+暖黑字，若跟随宿主深色模式，
-        // 系统会把 Form 行背景渲染成深色，而固定暖黑字在深底上几乎看不清。
-        // 用 environment 直接注入(比 preferredColorScheme 更强制，宿主主题盖不回来)。
-        .environment(\.colorScheme, .light)
+        // 注意：不要在这里注入 .environment(\.colorScheme, .light)。
+        // 本插件是宿主注入主题的动态库，强行覆盖 colorScheme 环境会与宿主主题冲突，
+        // 触发 SwiftUI 视图树异常导致打开即闪退（v1.1.32 教训）。
+        // 配色改为在设置页用全自绘固定色实现，不依赖系统 Form 材质、不碰 environment。
         // 隐藏宿主全局 TabBar，只保留插件自己的一行页签（对齐听书插件）
         .toolbar(.hidden, for: .tabBar)
     }
