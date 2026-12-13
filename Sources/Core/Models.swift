@@ -37,8 +37,10 @@ enum BuiltinPlatforms {
         SignPlatform(id:"jd", name:"京东", emoji:"🐶", colorHex:"FFE6E6",
                      scheme:"openapp.jdmobile://virtual?params=%7B%22category%22%3A%22jump%22%2C%22modulename%22%3A%22JDReactCollectJDBeans%22%2C%22des%22%3A%22jdreactcommon%22%2C%22param%22%3A%7B%22page%22%3A%22collectJDBeansHomePage%22%7D%7D",
                      web:"https://bean.jd.com/", desc:"签到领京豆"),
+        // v1.1.24 照小卡包淘宝签到页修复：h5Url 内嵌的 ? 必须编码为 %3F，
+        // 否则与外层 tbopen 的 ? 冲突导致淘宝解析错乱、打不开签到页。
         SignPlatform(id:"taobao", name:"淘宝", emoji:"🛍️", colorHex:"FFF0E0",
-                     scheme:"taobao://m.taobao.com/tbopen/index.html?h5Url=https://pages.tmall.com/wow/z/tmtjb/town/home?disableNav=YES", web:"https://www.taobao.com/", desc:"淘气值签到"),
+                     scheme:"taobao://m.taobao.com/tbopen/index.html?h5Url=https%3A%2F%2Fpages.tmall.com%2Fwow%2Fz%2Ftmtjb%2Ftown%2Fhome%3FdisableNav%3DYES", web:"https://pages.tmall.com/wow/z/tmtjb/town/home?disableNav=YES", desc:"淘金币签到"),
         SignPlatform(id:"alipay", name:"支付宝", emoji:"💰", colorHex:"E4F2FF",
                      scheme:"alipays://platformapi/startapp?appId=68687805&url=https://render.alipay.com/p/yuyan/180020380000000023/point-sign-in.html", web:"https://www.alipay.com/", desc:"会员签到"),
         SignPlatform(id:"pdd", name:"拼多多", emoji:"📦", colorHex:"FFEAEA",
