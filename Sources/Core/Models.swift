@@ -238,7 +238,22 @@ enum BuiltinPlatforms {
         SignPlatform(id:"pingan", name:"平安口袋银行", emoji:"🏦", colorHex:"FFECEC",
                      scheme:"", web:"https://bank.pingan.com/", desc:"App签到领积分"),
         SignPlatform(id:"moji", name:"墨迹天气", emoji:"🌤️", colorHex:"E6F4FF",
-                     scheme:"", web:"https://www.moji.com/", desc:"签到领积分")
+                     scheme:"", web:"https://www.moji.com/", desc:"签到领积分"),
+        // —— v1.1.11 GitHub 开源清单补充（官网均实测 200 可达）——
+        SignPlatform(id:"aliyundrive", name:"阿里云盘", emoji:"☁️", colorHex:"E6F0FF",
+                     scheme:"aliyundrive://", web:"https://www.aliyundrive.com/", desc:"签到领会员/空间"),
+        SignPlatform(id:"kgqq", name:"全民K歌", emoji:"🎤", colorHex:"FFECEC",
+                     scheme:"kge://", web:"https://kg.qq.com/", desc:"签到领鲜花"),
+        SignPlatform(id:"youdaonote", name:"有道云笔记", emoji:"📝", colorHex:"FFF0E0",
+                     scheme:"youdaonote://", web:"https://note.youdao.com/", desc:"签到领存储空间"),
+        SignPlatform(id:"acfun", name:"AcFun", emoji:"🍊", colorHex:"FFF0E6",
+                     scheme:"acfun://", web:"https://www.acfun.cn/", desc:"签到领香蕉"),
+        SignPlatform(id:"xiaomiyoupin", name:"小米有品", emoji:"🛍️", colorHex:"FFF3E6",
+                     scheme:"mijia://", web:"https://www.xiaomiyoupin.com/", desc:"签到领红包/积分"),
+        SignPlatform(id:"miyoushe", name:"米游社", emoji:"🎮", colorHex:"E6F0FF",
+                     scheme:"mihoyo://", web:"https://www.miyoushe.com/", desc:"社区签到领米游币"),
+        SignPlatform(id:"damai", name:"大麦", emoji:"🎫", colorHex:"FFECEC",
+                     scheme:"damai://", web:"https://www.damai.cn/", desc:"签到领积分/优惠")
     ]
 
     static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd", "xianyu"]
@@ -308,7 +323,12 @@ enum PlatformCategory: String, CaseIterable {
         "kuaishoulite":.video, "baidulite":.info, "toutiaolite":.info,
         "wukongbrowser":.info, "ucbrowser":.info, "qqbrowser":.cloud,
         "ly":.travel, "baidumap":.travel, "cainiao":.life,
-        "keep":.life, "moji":.utility, "pingan":.bank
+        "keep":.life, "moji":.utility, "pingan":.bank,
+        // —— v1.1.11 GitHub 清单新增分类 ——
+        "aliyundrive":.cloud, "youdaonote":.cloud,
+        "kgqq":.video, "acfun":.video,
+        "xiaomiyoupin":.shopping, "damai":.life,
+        "miyoushe":.info
     ]
 
     /// 分类展示图标（SF Symbols）

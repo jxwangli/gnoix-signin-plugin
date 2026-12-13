@@ -90,7 +90,7 @@ struct SignInSettingsView: View {
                 }
 
                 Section("关于") {
-                    LabeledContent("当前版本", value: "v1.1.10")
+                    LabeledContent("当前版本", value: "v1.1.11")
                     Text("只送到签到门口，不碰账号密码，不做代签。")
                         .font(.caption).foregroundColor(.secondary)
                 }
@@ -201,7 +201,7 @@ struct SignInSettingsView: View {
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.10"
+                    let current = "1.1.11"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {
@@ -214,7 +214,7 @@ struct SignInSettingsView: View {
         }
     }
 
-    /// 简单 SemVer 比较：支持 1.1.5 vs 1.1.10
+    /// 简单 SemVer 比较：支持 1.1.5 vs 1.1.11
     private func isNewer(_ remote: String, than local: String) -> Bool {
         func parts(_ v: String) -> [Int] {
             v.split(separator: ".").map { Int($0.trimmingCharacters(in: .letters)) ?? 0 }
