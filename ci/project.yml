@@ -21,6 +21,10 @@ targets:
     platform: iOS
     sources:
       - path: ../Sources
+        excludes:
+          - ../Sources/Resources/Icons
+      - path: ../Sources/Resources/Icons
+        type: folder
     dependencies:
       # 链接宿主 SDK（embed:false → 复用宿主已加载的单例）
       - framework: frameworks/GnoixPluginKit.framework

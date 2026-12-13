@@ -16,10 +16,7 @@ struct PlatformManageView: View {
                     Section {
                         ForEach(group.platforms) { p in
                             HStack(spacing: 12) {
-                                ZStack {
-                                    RoundedRectangle(cornerRadius: 8).fill(Color(hex: p.colorHex))
-                                    Text(p.emoji).font(.system(size: 18))
-                                }.frame(width: 30, height: 30)
+                                PlatformIconView(platform: p, size: 30)
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(p.name).font(.subheadline.weight(.semibold))
                                     Text(p.desc).font(.caption2).foregroundColor(.secondary)

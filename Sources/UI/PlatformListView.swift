@@ -54,10 +54,7 @@ struct PlatformListView: View {
     private func platformRow(_ p: SignPlatform) -> some View {
         let on = store.isSelected(p.id)
         return HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 8).fill(Color(hex: p.colorHex))
-                Text(p.emoji).font(.system(size: 18))
-            }.frame(width: 30, height: 30)
+            PlatformIconView(platform: p, size: 30)
             VStack(alignment: .leading, spacing: 1) {
                 Text(p.name).font(.subheadline)
                 if on {

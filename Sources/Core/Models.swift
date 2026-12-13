@@ -196,7 +196,49 @@ enum BuiltinPlatforms {
         SignPlatform(id:"haoxingdong", name:"好兴动", emoji:"💳", colorHex:"EAF5EB",
                      scheme:"", web:"https://www.cib.com.cn/", desc:"兴业信用卡签到"),
         SignPlatform(id:"icbcelife", name:"工银e生活", emoji:"💳", colorHex:"FFECEC",
-                     scheme:"", web:"https://www.icbc.com.cn/", desc:"工行信用卡签到")
+                     scheme:"", web:"https://www.icbc.com.cn/", desc:"工行信用卡签到"),
+        // —— v1.1.7 全网补充（均已实测网页可达）——
+        // 视频 / 音乐 / 短剧
+        SignPlatform(id:"ximalaya", name:"喜马拉雅", emoji:"🎙️", colorHex:"FFF0E6",
+                     scheme:"ximalaya://", web:"https://www.ximalaya.com/", desc:"签到领现金/会员"),
+        SignPlatform(id:"ixigua", name:"西瓜视频", emoji:"🍉", colorHex:"EAF5EB",
+                     scheme:"snssdk32://", web:"https://www.ixigua.com/", desc:"签到领金币(网页反爬,走App)"),
+        SignPlatform(id:"qishui", name:"汽水音乐", emoji:"🥤", colorHex:"E8F5E9",
+                     scheme:"", web:"https://qishui.douyin.com/", desc:"听歌签到领金币"),
+        SignPlatform(id:"huoshan", name:"抖音火山版", emoji:"🔥", colorHex:"FFECEC",
+                     scheme:"snssdk1112://", web:"https://www.huoshanzhibo.com/", desc:"签到领金币"),
+        SignPlatform(id:"hongguoduanju", name:"红果短剧", emoji:"🍎", colorHex:"FFE9E9",
+                     scheme:"", web:"https://hongguoduanju.com/", desc:"看短剧签到领金币"),
+        SignPlatform(id:"changdutingshu", name:"番茄畅听", emoji:"🎧", colorHex:"FFF0E0",
+                     scheme:"", web:"https://www.changdunovel.com/", desc:"听书签到领金币"),
+        // 极速版（现金类）
+        SignPlatform(id:"kuaishoulite", name:"快手极速版", emoji:"⚡", colorHex:"FFF1E6",
+                     scheme:"", web:"https://nebula.kuaishou.com/", desc:"签到看视频领金币"),
+        SignPlatform(id:"baidulite", name:"百度极速版", emoji:"🔎", colorHex:"E6EFFF",
+                     scheme:"", web:"https://www.baidu.com/", desc:"签到领金币"),
+        SignPlatform(id:"toutiaolite", name:"头条极速版", emoji:"📰", colorHex:"FFECEC",
+                     scheme:"", web:"https://m.toutiao.com/", desc:"签到领金币"),
+        // 浏览器 / 工具
+        SignPlatform(id:"wukongbrowser", name:"悟空浏览器", emoji:"🐒", colorHex:"FFF4E0",
+                     scheme:"", web:"https://www.wkbrowser.com/", desc:"签到领金币"),
+        SignPlatform(id:"ucbrowser", name:"UC浏览器", emoji:"🌐", colorHex:"E6F0FF",
+                     scheme:"ucweb://", web:"https://www.ucweb.com/", desc:"签到领积分"),
+        SignPlatform(id:"qqbrowser", name:"QQ浏览器", emoji:"🌐", colorHex:"E6F2FF",
+                     scheme:"mtt://", web:"https://browser.qq.com/", desc:"签到领积分"),
+        // 出行 / 生活 / 地图
+        SignPlatform(id:"ly", name:"同程旅行", emoji:"🧭", colorHex:"E6F3FF",
+                     scheme:"", web:"https://www.ly.com/", desc:"签到领积分"),
+        SignPlatform(id:"baidumap", name:"百度地图", emoji:"🗺️", colorHex:"E4F2FF",
+                     scheme:"baidumap://", web:"https://map.baidu.com/", desc:"签到领积分"),
+        SignPlatform(id:"cainiao", name:"菜鸟", emoji:"📮", colorHex:"E6F5EB",
+                     scheme:"", web:"https://www.cainiao.com/", desc:"签到领积分"),
+        SignPlatform(id:"keep", name:"Keep", emoji:"🏃", colorHex:"EAF0FF",
+                     scheme:"keep://", web:"https://www.gotokeep.com/", desc:"运动签到打卡"),
+        // 银行 / 生活补充
+        SignPlatform(id:"pingan", name:"平安口袋银行", emoji:"🏦", colorHex:"FFECEC",
+                     scheme:"", web:"https://bank.pingan.com/", desc:"App签到领积分"),
+        SignPlatform(id:"moji", name:"墨迹天气", emoji:"🌤️", colorHex:"E6F4FF",
+                     scheme:"", web:"https://www.moji.com/", desc:"签到领积分")
     ]
 
     static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd", "xianyu"]
@@ -259,7 +301,14 @@ enum PlatformCategory: String, CaseIterable {
         // 网盘工具
         "baidupanet":.cloud, "quark":.cloud,
         // 运营商/公共
-        "cmcc":.utility, "unicom":.utility, "telecom":.utility, "sgcc":.utility
+        "cmcc":.utility, "unicom":.utility, "telecom":.utility, "sgcc":.utility,
+        // —— v1.1.7 新增平台分类（仅新增 id，已映射的不重复）——
+        "ximalaya":.video, "ixigua":.video, "qishui":.video, "huoshan":.video,
+        "hongguoduanju":.video, "changdutingshu":.video,
+        "kuaishoulite":.video, "baidulite":.info, "toutiaolite":.info,
+        "wukongbrowser":.info, "ucbrowser":.info, "qqbrowser":.cloud,
+        "ly":.travel, "baidumap":.travel, "cainiao":.life,
+        "keep":.life, "moji":.utility, "pingan":.bank
     ]
 
     static func of(_ p: SignPlatform) -> PlatformCategory {

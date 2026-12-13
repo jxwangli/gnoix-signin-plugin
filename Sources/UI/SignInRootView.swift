@@ -131,10 +131,7 @@ struct SignInRootView: View {
     private func todayRow(_ p: SignPlatform) -> some View {
         let signed = store.isSigned(p.id)
         return HStack(spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 10).fill(Color(hex: p.colorHex))
-                Text(p.emoji).font(.system(size: 22))
-            }.frame(width: 40, height: 40)
+            PlatformIconView(platform: p, size: 40)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(p.name).font(.body.weight(.semibold))
@@ -162,7 +159,7 @@ struct SignInRootView: View {
         VStack(spacing: 10) {
             if relayIndex < relayQueue.count,
                let p = store.platform(id: relayQueue[relayIndex]) {
-                Text("第 \(relayIndex + 1)/\(relayQueue.count) 个 · \(p.emoji) \(p.name)")
+                Text("第 \(relayIndex + 1)/\(relayQueue.count) 个 · \(p.name)")
                     .font(.subheadline.weight(.semibold))
             }
             HStack {
