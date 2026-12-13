@@ -85,6 +85,23 @@ enum BuiltinPlatforms {
                      scheme:"imeituan://www.meituan.com/web?notitlebar=1&url=https://web-vip.meituan.com/new-growth?anchor=tasks", web:"https://i.meituan.com/", desc:"签到领红包"),
         SignPlatform(id:"baidupanet", name:"百度网盘", emoji:"☁️", colorHex:"E6EFFF",
                      scheme:"bdnetdisk://n/action.HUO_DONG?type=invitation&ext={%22activityId%22:879311679984}&url=https://pan.baidu.com/act/task/mainpage", web:"https://pan.baidu.com/", desc:"签到领积分"),
+        // v1.1.29 新增：权威抓包签到清单中落地页为签到/任务页的独立平台
+        SignPlatform(id:"mgtv", name:"芒果TV", emoji:"🥭", colorHex:"FFF0E6",
+                     scheme:"imgotv://webview?from=hitv&url=https%3A%2F%2Fapp.mgtv.com%2Fcredits%2Findex.html%23%2F%3Ffrom%3Dtitle", web:"https://www.mgtv.com/", desc:"每日开好礼领积分"),
+        SignPlatform(id:"qqreader", name:"QQ阅读", emoji:"📖", colorHex:"E8F0FF",
+                     scheme:"uniteqqreader://webpage/fullscreen/https://yuedu.reader.qq.com/event/welfare/?task_source=weibo", web:"https://yuedu.qq.com/", desc:"任务中心签到"),
+        SignPlatform(id:"dotao", name:"点淘", emoji:"📺", colorHex:"FFE8EE",
+                     scheme:"taobaoliveshare://xevddy.com/gateway/index.htm?source=netscape&targetUrl=https://market.m.taobao.com/app/tb-zhibo-app/interactive-sign-lottery/web/home.html", web:"https://www.taobao.com/", desc:"每日签到抽奖"),
+        SignPlatform(id:"douyin", name:"抖音", emoji:"🎵", colorHex:"ECECF5",
+                     scheme:"snssdk2329://polaris?url=https%3A%2F%2Faweme.snssdk.com%2Fluckycat%2Faweme_fission%2Fpage%2Ftask%2F%3Fack_task_id%3D6%26hide_bar%3D1", web:"https://www.douyin.com/", desc:"签到领现金"),
+        SignPlatform(id:"starrail", name:"崩坏星穹铁道", emoji:"🚀", colorHex:"E6EFFF",
+                     scheme:"mihoyobbs://webview?link=https%3A%2F%2Fwebstatic.mihoyo.com%2Fbbs%2Fevent%2Fsignin%2Fhkrpg%2Findex.html%3Fact_id%3De202304121516551%26bbs_auth_required%3Dtrue%26bbs_presentation_style%3Dfullscreen", web:"https://www.miyoushe.com/", desc:"每日签到领星琼"),
+        SignPlatform(id:"aliyun", name:"阿里云", emoji:"☁️", colorHex:"FFF3E0",
+                     scheme:"aliyun://forward/sign?target_=/h5&url_=https%3A%2F%2Fdeveloper.aliyun.com%2Fapp-mobile%2Fscore%3FnavigationBar%3Dfalse%26yunappuuid%3D16927757347529uytoyzurjp", web:"https://www.aliyun.com/", desc:"签到领积分"),
+        SignPlatform(id:"xuexi", name:"学习强国", emoji:"📚", colorHex:"FFE9E9",
+                     scheme:"dtxuexi://appclient/page/link?url=https%3A%2F%2Fstudy.xuexi.cn%2Fapp%2Findex.html%3Fdd_func_wk%3Dtrue%26dd_load_failed_navibar_visible%3Dtrue%26showmenu%3Dfalse%26dd_full_screen%3Dtrue%26pre_page%3Dshare%23%2Fpoint&xuexi_source=10031&xuexi_subsource=10031_1", web:"https://www.xuexi.cn/", desc:"签到领积分"),
+        SignPlatform(id:"ddxq", name:"叮咚买菜", emoji:"🥬", colorHex:"E8F5E9",
+                     scheme:"ddxq://web?url=https%3A%2F%2Factivity.m.ddxq.mobi%2F%23%2Fpoints%3Fis_nav_hide%3Dtrue%26s%3Dwidget", web:"https://www.ddxq.mobi/", desc:"签到领积分"),
     ]
 
     static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "pdd", "alipay"]
@@ -173,7 +190,10 @@ enum PlatformCategory: String, CaseIterable {
         "v2ex":.info,
         "csdn":.info,
         "pojie":.info,
-        "picacomic":.video
+        "picacomic":.video,
+        // —— v1.1.29 新增 ——
+        "mgtv":.video, "qqreader":.info, "dotao":.shopping, "douyin":.video,
+        "starrail":.info, "aliyun":.utility, "xuexi":.info, "ddxq":.life
     ]
 
     /// 分类展示图标（SF Symbols）

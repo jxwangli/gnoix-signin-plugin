@@ -1,11 +1,11 @@
 {
   "id": "signin",
   "name": "签到清单",
-  "version": "1.1.28",
+  "version": "1.1.29",
   "apiVersion": 1,
   "entryClass": "GnoixSignInPlugin",
   "binaryPath": "SignInPlugin.framework/SignInPlugin",
   "author": "轻简签到 · 本地清单 + 接力唤起，不碰账号密码",
-  "details": "签到清单插件：24个平台，点「去签到」唤起对应App直达签到页。链接依据「没事签个到」权威抓包签到清单，内嵌页均为签到/任务页；v1.1.28 恢复误删的支付宝/云闪付/微博/快手/得物/高德/京东金融并换用完整参数，新增闲鱼/美团/百度网盘签到。落地以各App实际为准，仅做跳转，不代签、不碰账号密码。",
+  "details": "签到清单插件：32个平台，点「去签到」唤起对应App直达签到页。链接依据「没事签个到」权威抓包签到清单，内嵌页均为签到/任务页；v1.1.29 在24个基础上新增芒果TV/QQ阅读/点淘/抖音/崩坏星穹铁道/阿里云/学习强国/叮咚买菜8个签到页。落地以各App实际为准，仅做跳转，不代签、不碰账号密码。",
   "updateURL": "https://api.github.com/repos/jxwangli/gnoix-signin-plugin/releases/latest"
 }
