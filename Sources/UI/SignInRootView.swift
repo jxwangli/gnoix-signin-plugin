@@ -3,7 +3,8 @@ import SwiftUI
 import UIKit
 import GnoixPluginKit
 
-/// 签到清单主页：进度条 + 今日清单（已签沉底）+ 接力 + 全部平台管理入口
+/// 签到清单主页：暖色卡片风格（对齐参考 App）。
+/// 顶部进度横幅 + 我的签到清单（已签沉底）+ 接力，只跳转不代签。
 @MainActor
 struct SignInRootView: View {
     @ObservedObject var store: SignStore
@@ -27,38 +28,22 @@ struct SignInRootView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottom) {
-                List {
-                    Section {
-                        progressCard
-                            .listRowInsets(EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12))
-                            .listRowBackground(Color.clear)
+                ScrollView {
+                    VStack(spacing: 16) {
+                        progressBanner
+                        listSection
                     }
-
-                    Section {
-                        if selected.isEmpty {
-                            Text("清单还是空的\n去「平台」页签点＋添加常用平台")
-                                .font(.subheadline).foregroundColor(.secondary)
-                                .multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                                .padding(.vertical, 20)
-                        } else {
-                            ForEach(sortedSelected) { p in
-                                todayRow(p)
-                            }
-                        }
-                    } header: {
-                        Text("今日清单")
-                    } footer: {
-                        Text("只负责把您送到签到页门口，最后一下请自己点。不碰账号密码，不会黑号。")
-                    }
-
+                    .padding(.horizontal, 16)
+                    .padding(.top, 8)
+                    .padding(.bottom, relayActive ? 110 : 32)
                 }
-                .listStyle(.insetGrouped)
+                .background(AppTheme.bg.ignoresSafeArea())
 
                 if relayActive { relayBar }
 
                 if let msg = toastMessage {
                     HStack(spacing: 8) {
-                        Image(systemName: "checkmark.circle.fill").foregroundColor(.green)
+                        Image(systemName: "checkmark.circle.fill").foregroundColor(AppTheme.done)
                         Text(msg).font(.subheadline.weight(.semibold))
                     }
                     .padding(.horizontal, 16).padding(.vertical, 12)
@@ -70,6 +55,8 @@ struct SignInRootView: View {
                 }
             }
             .navigationTitle("签到")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(AppTheme.bg, for: .navigationBar)
             .onChange(of: scenePhase) { phase in
                 if phase == .active { store.ensureToday() }
             }
@@ -80,61 +67,138 @@ struct SignInRootView: View {
         }
     }
 
-    // MARK: 进度卡
-    private var progressCard: some View {
-        VStack(spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(store.signedCount)").font(.system(size: 30, weight: .bold))
-                Text("/ \(selected.count) 今天已签").font(.subheadline).foregroundColor(.secondary)
-                Spacer()
-                Button {
-                    startRelay()
-                } label: {
-                    Label("接力", systemImage: "play.fill")
-                        .font(.subheadline.weight(.semibold))
+    // MARK: 顶部进度横幅
+    private var progressBanner: some View {
+        let done = store.signedCount
+        let total = selected.count
+        let finished = total > 0 && done == total
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        Image(systemName: finished ? "checkmark.seal.fill" : "calendar.badge.clock")
+                            .foregroundColor(finished ? AppTheme.done : AppTheme.accent)
+                        Text(finished ? "今天全签完啦！" : (total == 0 ? "先添加常用平台" : "还差 \(total - done) 项没签"))
+                            .font(.headline).foregroundColor(AppTheme.ink)
+                    }
+                    Text(finished ? "明天见，辛苦啦 🐱" : "点平台右侧去签到，签完自动沉底")
+                        .font(.caption).foregroundColor(AppTheme.ink2)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(theme.accentColor)
-                .disabled(store.remaining == 0)
+                Spacer()
+                Text("🐱").font(.system(size: 34))
             }
+
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Color.secondary.opacity(0.15))
-                    Capsule().fill(theme.accentColor)
-                        .frame(width: geo.size.width * (selected.isEmpty ? 0 : CGFloat(store.signedCount) / CGFloat(selected.count)))
+                    Capsule().fill(AppTheme.accentSoft)
+                    Capsule().fill(finished ? AppTheme.done : AppTheme.accent)
+                        .frame(width: geo.size.width * (total == 0 ? 0 : CGFloat(done) / CGFloat(total)))
                 }
             }
-            .frame(height: 6)
+            .frame(height: 8)
+
+            HStack {
+                Text("已签 \(done) / \(total)").font(.caption.weight(.semibold))
+                    .foregroundColor(AppTheme.ink2)
+                Spacer()
+                Button { startRelay() } label: {
+                    Label("接力签到", systemImage: "play.fill")
+                        .font(.caption.weight(.semibold))
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(AppTheme.accent)
+                .disabled(store.remaining == 0)
+            }
         }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 14).fill(Color(.secondarySystemBackground)))
+        .padding(16)
+        .background(
+            RoundedRectangle(cornerRadius: AppTheme.radius)
+                .fill(AppTheme.card)
+                .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
+                .shadow(color: AppTheme.stroke.opacity(0.5), radius: 6, x: 0, y: 2)
+        )
     }
 
-    // MARK: 今日清单行
+    // MARK: 我的签到清单
+    private var listSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("我的签到").font(.headline).foregroundColor(AppTheme.ink)
+                Spacer()
+                Text("已签 \(store.signedCount)/\(selected.count) · 未签优先")
+                    .font(.caption2).foregroundColor(AppTheme.ink2)
+            }
+            .padding(.horizontal, 4)
+
+            if selected.isEmpty {
+                VStack(spacing: 8) {
+                    Image(systemName: "square.grid.2x2.fill").font(.system(size: 30))
+                        .foregroundColor(AppTheme.accent)
+                    Text("清单还是空的").font(.subheadline.weight(.semibold))
+                    Text("去「平台」页签点 ＋ 添加常用平台")
+                        .font(.caption).foregroundColor(AppTheme.ink2)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 36)
+                .background(cardBackground)
+            } else {
+                VStack(spacing: 10) {
+                    ForEach(sortedSelected) { p in
+                        todayRow(p)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: 清单行
     private func todayRow(_ p: SignPlatform) -> some View {
         let signed = store.isSigned(p.id)
         return HStack(spacing: 12) {
-            PlatformIconView(platform: p, size: 40)
+            PlatformIconView(platform: p, size: 42)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(p.name).font(.body.weight(.semibold))
-                    .strikethrough(signed).foregroundColor(signed ? .secondary : .primary)
-                Text(p.desc).font(.caption).foregroundColor(.secondary)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(p.name).font(.subheadline.weight(.semibold))
+                    .foregroundColor(AppTheme.ink)
+                Text(p.desc).font(.caption2).foregroundColor(AppTheme.ink2)
+                    .lineLimit(1)
             }
-            Spacer()
-            Button("网页") { SignServices.openWeb(p) }
-                .buttonStyle(.bordered).font(.caption)
-            Button(signed ? "再开" : "去签到") { SignServices.openApp(p) }
-                .buttonStyle(.borderedProminent).tint(theme.accentColor).font(.caption)
+            Spacer(minLength: 4)
+
+            if signed {
+                Text("已签")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundColor(AppTheme.done)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(AppTheme.doneSoft, in: Capsule())
+            } else {
+                Button { SignServices.openApp(p) } label: {
+                    Text("去签到").font(.caption2.weight(.semibold))
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(AppTheme.accent)
+                .clipShape(Capsule())
+            }
+
             Button {
                 let nowSigned = markSigned(p.id)
                 if nowSigned { feedback("\(p.name) 签到完成 ✓") }
             } label: {
                 Image(systemName: signed ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(signed ? .green : .secondary).font(.title3)
+                    .foregroundColor(signed ? AppTheme.done : AppTheme.ink2)
+                    .font(.title3)
             }.buttonStyle(.plain)
         }
-        .opacity(signed ? 0.55 : 1)
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .background(cardBackground)
+        .opacity(signed ? 0.72 : 1)
+    }
+
+    private var cardBackground: some View {
+        RoundedRectangle(cornerRadius: AppTheme.radius)
+            .fill(AppTheme.card)
+            .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
+            .shadow(color: AppTheme.stroke.opacity(0.45), radius: 4, x: 0, y: 2)
     }
 
     // MARK: 接力浮层
@@ -144,19 +208,20 @@ struct SignInRootView: View {
                let p = store.platform(id: relayQueue[relayIndex]) {
                 Text("第 \(relayIndex + 1)/\(relayQueue.count) 个 · \(p.name)")
                     .font(.subheadline.weight(.semibold))
+                    .foregroundColor(AppTheme.ink)
             }
             HStack {
                 Button("跳过") { advanceRelay(mark: false) }
                     .buttonStyle(.bordered)
                 Button("已签·下一个") { advanceRelay(mark: true) }
-                    .buttonStyle(.borderedProminent).tint(theme.accentColor)
+                    .buttonStyle(.borderedProminent).tint(AppTheme.accent)
                 Button { relayActive = false } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundColor(.secondary)
+                    Image(systemName: "xmark.circle.fill").foregroundColor(AppTheme.ink2)
                 }.buttonStyle(.plain)
             }
         }
         .padding(14)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: AppTheme.radius))
         .shadow(radius: 8)
         .padding(.horizontal, 16)
     }
@@ -195,7 +260,6 @@ struct SignInRootView: View {
         let wasSigned = store.isSigned(id)
         store.toggleSigned(id)
         refreshReminder()
-        // 手动勾选完成最后一个时，延迟给一个汇总提示
         if !wasSigned && store.remaining == 0 {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                 feedback("今日清单全部完成 🎉")
@@ -219,20 +283,6 @@ struct SignInRootView: View {
             time: store.state.remindTime,
             enabled: store.state.remindEnabled,
             remaining: store.remaining
-        )
-    }
-}
-
-// MARK: - Color(hex:) 便捷构造
-extension Color {
-    init(hex: String) {
-        let h = hex.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "#", with: "")
-        var rgb: UInt64 = 0
-        Scanner(string: h).scanHexInt64(&rgb)
-        self.init(
-            red: Double((rgb >> 16) & 0xFF) / 255,
-            green: Double((rgb >> 8) & 0xFF) / 255,
-            blue: Double(rgb & 0xFF) / 255
         )
     }
 }

@@ -27,7 +27,7 @@ struct SignInTabView: View {
                     .tag(2)
             }
         }
-        .tint(theme.accentColor)
+        .tint(AppTheme.accent)
         // 隐藏宿主全局 TabBar，只保留插件自己的一行页签（对齐听书插件）
         .toolbar(.hidden, for: .tabBar)
     }

@@ -17,11 +17,21 @@ struct SignInSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("每日提醒") {
+                Section {
                     Toggle("开启提醒", isOn: $remindEnabled)
-                    DatePicker("提醒时间", selection: $remindTime, displayedComponents: .hourAndMinute)
+                        .tint(AppTheme.accent)
+                    // 预设时间胶囊
+                    HStack(spacing: 8) {
+                        presetChip("早八通勤", time: "08:30")
+                        presetChip("午休顺手", time: "12:30")
+                        presetChip("睡前防漏", time: "21:30")
+                    }
+                    .padding(.vertical, 4)
+                    DatePicker("自定义时间", selection: $remindTime, displayedComponents: .hourAndMinute)
                     Text("到点若清单未签完会弹通知。iOS 后台定时可能有延迟，重要签到建议配合系统「提醒事项」兜底。")
-                        .font(.caption).foregroundColor(.secondary)
+                        .font(.caption).foregroundColor(AppTheme.ink2)
+                } header: {
+                    Text("每日定时提醒")
                 }
 
                 Section("云端链接") {
@@ -38,7 +48,7 @@ struct SignInSettingsView: View {
                 }
 
                 Section("关于") {
-                    LabeledContent("当前版本", value: "v1.1.8")
+                    LabeledContent("当前版本", value: "v1.1.9")
                     Text("只送到签到门口，不碰账号密码，不做代签。")
                         .font(.caption).foregroundColor(.secondary)
                 }
@@ -55,6 +65,10 @@ struct SignInSettingsView: View {
                 }
             }
             .navigationTitle("我的")
+            .navigationBarTitleDisplayMode(.inline)
+            .scrollContentBackground(.hidden)
+            .background(AppTheme.bg.ignoresSafeArea())
+            .tint(AppTheme.accent)
             .onChange(of: remindEnabled) { _ in saveSettings() }
             .onChange(of: remindTime) { _ in saveSettings() }
             .onChange(of: cloudURL) { _ in saveSettings() }
@@ -82,6 +96,28 @@ struct SignInSettingsView: View {
     private func timeString(_ d: Date) -> String {
         let f = DateFormatter(); f.dateFormat = "HH:mm"
         return f.string(from: d)
+    }
+
+    /// 预设提醒时间胶囊
+    @ViewBuilder
+    private func presetChip(_ label: String, time: String) -> some View {
+        let parts = time.split(separator: ":").compactMap { Int($0) }
+        let active = parts.count == 2 && timeString(remindTime) == time
+        VStack(spacing: 3) {
+            Text(label).font(.caption2).foregroundColor(AppTheme.ink2)
+            Text(time).font(.subheadline.weight(.semibold))
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 9)
+        .background(active ? AppTheme.accentSoft : AppTheme.card, in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12)
+            .stroke(active ? AppTheme.accent : AppTheme.stroke, lineWidth: active ? 1.5 : 1))
+        .foregroundColor(active ? AppTheme.accent : AppTheme.ink)
+        .onTapGesture {
+            var cal = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+            if parts.count == 2 { cal.hour = parts[0]; cal.minute = parts[1] }
+            if let d = Calendar.current.date(from: cal) { remindTime = d }
+        }
     }
 
     private func pullCloud() {
@@ -114,7 +150,7 @@ struct SignInSettingsView: View {
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.8"
+                    let current = "1.1.9"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {
