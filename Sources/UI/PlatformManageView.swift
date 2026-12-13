@@ -115,6 +115,11 @@ struct PlatformEditView: View {
             var p = origin
             p.name = trimmedName; p.emoji = emoji.isEmpty ? "⭐" : emoji
             p.desc = desc; p.scheme = scheme; p.web = web
+            // v1.1.26：手动改过链接的内置平台转为自定义，
+            // 后续版本升级时内置数据覆盖逻辑会跳过它，保留用户自己的调整。
+            if !origin.isCustom && (origin.scheme != scheme || origin.web != web) {
+                p.isCustom = true
+            }
             store.updatePlatform(p)
         } else {
             let p = SignPlatform(

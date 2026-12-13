@@ -20,6 +20,22 @@ final class SignStore: ObservableObject {
                 decoded.date = BuiltinPlatforms.todayString()
                 decoded.signed = []
             }
+            // v1.1.26 关键修复「改了链接不下发」：
+            // 旧升级逻辑只补缺失 id、已存在 id 一律不更新，导致老用户本地一直停留在
+            // 早期首页 scheme（如 taobao://），内置修复过的直达链接从未真正下发。
+            // 现在用最新内置数据覆盖所有「非自定义」平台的展示与链接字段；
+            // 用户在编辑页手动改过链接的平台会被标记 isCustom=true，此处不动；
+            // 选中/已签状态保持原样，不影响签到进度。
+            for i in decoded.platforms.indices where !decoded.platforms[i].isCustom {
+                if let b = BuiltinPlatforms.all.first(where: { $0.id == decoded.platforms[i].id }) {
+                    decoded.platforms[i].name = b.name
+                    decoded.platforms[i].emoji = b.emoji
+                    decoded.platforms[i].colorHex = b.colorHex
+                    decoded.platforms[i].scheme = b.scheme
+                    decoded.platforms[i].web = b.web
+                    decoded.platforms[i].desc = b.desc
+                }
+            }
             // 版本升级对齐内置库：
             // 1) 补齐新增的内置平台
             for b in BuiltinPlatforms.all where !decoded.platforms.contains(where: { $0.id == b.id }) {
