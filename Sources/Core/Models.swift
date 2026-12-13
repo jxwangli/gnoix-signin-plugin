@@ -152,7 +152,51 @@ enum BuiltinPlatforms {
         SignPlatform(id:"sgcc", name:"网上国网", emoji:"⚡", colorHex:"E4F2FF",
                      scheme:"", web:"https://www.95598.cn/", desc:"签到攒积分"),
         SignPlatform(id:"baidu", name:"百度", emoji:"🔍", colorHex:"E6EFFF",
-                     scheme:"baidu://", web:"https://www.baidu.com/", desc:"签到领积分")
+                     scheme:"baidu://", web:"https://www.baidu.com/", desc:"签到领积分"),
+        // —— 生鲜 / 超市 / 购物（补充）——
+        SignPlatform(id:"duodian", name:"多点", emoji:"🥬", colorHex:"EAF5EB",
+                     scheme:"duodian://", web:"http://www.duodian.com/", desc:"签到领积分"),
+        SignPlatform(id:"hema", name:"盒马", emoji:"🦛", colorHex:"E6F0FF",
+                     scheme:"wdk://", web:"https://www.freshhema.com/", desc:"签到领积分"),
+        SignPlatform(id:"dingdong", name:"叮咚买菜", emoji:"🥕", colorHex:"E8F5E9",
+                     scheme:"", web:"https://www.100.me/", desc:"签到领积分"),
+        SignPlatform(id:"daojia", name:"京东到家", emoji:"🛒", colorHex:"FFECEC",
+                     scheme:"", web:"https://daojia.jd.com/", desc:"签到领鲜豆"),
+        SignPlatform(id:"etao", name:"一淘", emoji:"🪙", colorHex:"FFF0E0",
+                     scheme:"etao://", web:"https://www.etao.com/", desc:"签到领集分宝"),
+        // —— 网盘 / 阅读 / 工具（补充）——
+        SignPlatform(id:"baidupanet", name:"百度网盘", emoji:"☁️", colorHex:"E6EFFF",
+                     scheme:"baidunetdisk://", web:"https://pan.baidu.com/", desc:"签到领积分换会员"),
+        SignPlatform(id:"quark", name:"夸克", emoji:"⚡", colorHex:"EAF0FF",
+                     scheme:"quark://", web:"https://quark.sm.cn/", desc:"签到领积分/空间"),
+        SignPlatform(id:"weread", name:"微信读书", emoji:"📚", colorHex:"E8F5E9",
+                     scheme:"weread://", web:"https://weread.qq.com/", desc:"签到领书架"),
+        SignPlatform(id:"miguvideo", name:"咪咕视频", emoji:"📺", colorHex:"FFF0E6",
+                     scheme:"", web:"https://www.miguvideo.com/", desc:"签到领积分"),
+        // —— 航司 / 里程（补充）——
+        SignPlatform(id:"airchina", name:"中国国航", emoji:"✈️", colorHex:"E6EFFF",
+                     scheme:"", web:"https://m.airchina.com.cn/", desc:"签到领里程"),
+        SignPlatform(id:"ceair", name:"东方航空", emoji:"🛫", colorHex:"E6F2FF",
+                     scheme:"", web:"https://www.ceair.com/", desc:"签到有礼领里程"),
+        SignPlatform(id:"csair", name:"南方航空", emoji:"🛬", colorHex:"EAF2FF",
+                     scheme:"", web:"https://www.csair.com/", desc:"签到领里程"),
+        // —— 信用卡APP（补充，走APP内签到）——
+        SignPlatform(id:"zsh", name:"掌上生活", emoji:"💳", colorHex:"FFE9E9",
+                     scheme:"cmbmb://", web:"https://www.cmbchina.com/", desc:"招行信用卡签到"),
+        SignPlatform(id:"maidanba", name:"买单吧", emoji:"💳", colorHex:"FFF0E0",
+                     scheme:"", web:"https://www.bankcomm.com/", desc:"交行信用卡签到"),
+        SignPlatform(id:"dongkakongjian", name:"动卡空间", emoji:"💳", colorHex:"FFF0E6",
+                     scheme:"", web:"https://creditcard.ecitic.com/", desc:"中信信用卡签到"),
+        SignPlatform(id:"yangguang", name:"阳光惠生活", emoji:"💳", colorHex:"FFF4DE",
+                     scheme:"", web:"https://www.cebbank.com/", desc:"光大信用卡签到"),
+        SignPlatform(id:"pudaxixi", name:"浦大喜奔", emoji:"💳", colorHex:"EAF0FF",
+                     scheme:"", web:"https://www.spdb.com.cn/", desc:"浦发信用卡签到"),
+        SignPlatform(id:"faxianjingcai", name:"发现精彩", emoji:"💳", colorHex:"FFECEC",
+                     scheme:"", web:"https://www.cgbchina.com.cn/", desc:"广发信用卡签到"),
+        SignPlatform(id:"haoxingdong", name:"好兴动", emoji:"💳", colorHex:"EAF5EB",
+                     scheme:"", web:"https://www.cib.com.cn/", desc:"兴业信用卡签到"),
+        SignPlatform(id:"icbcelife", name:"工银e生活", emoji:"💳", colorHex:"FFECEC",
+                     scheme:"", web:"https://www.icbc.com.cn/", desc:"工行信用卡签到")
     ]
 
     static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd", "xianyu"]
