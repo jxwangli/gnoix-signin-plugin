@@ -98,7 +98,7 @@ enum BuiltinPlatforms {
         SignPlatform(id:"icbc", name:"工商银行", emoji:"🏦", colorHex:"FFECEC",
                      scheme:"", web:"https://www.icbc.com.cn/", desc:"App内签到"),
         SignPlatform(id:"ccb", name:"建设银行", emoji:"🏦", colorHex:"EAF0FF",
-                     scheme:"", web:"https://www.ccb.com/", desc:"App内签到"),
+                     scheme:"", web:"http://www.ccb.com/", desc:"App内签到"),
         SignPlatform(id:"boc", name:"中国银行", emoji:"🏦", colorHex:"FFEDEA",
                      scheme:"", web:"https://www.boc.cn/", desc:"App内签到"),
         SignPlatform(id:"abchina", name:"农业银行", emoji:"🏦", colorHex:"EAF5EB",
@@ -107,7 +107,7 @@ enum BuiltinPlatforms {
                      scheme:"", web:"https://www.psbc.com/", desc:"App内签到"),
         // —— 运营商 ——
         SignPlatform(id:"cmcc", name:"中国移动", emoji:"📶", colorHex:"E6F2FF",
-                     scheme:"", web:"https://www.10086.cn/", desc:"App签到领流量"),
+                     scheme:"", web:"https://www.10086.cn/index/", desc:"App签到领流量"),
         SignPlatform(id:"unicom", name:"中国联通", emoji:"📶", colorHex:"FFF0E6",
                      scheme:"", web:"https://www.10010.com/", desc:"App签到领流量"),
         SignPlatform(id:"telecom", name:"中国电信", emoji:"📶", colorHex:"EAF3FF",
@@ -116,7 +116,43 @@ enum BuiltinPlatforms {
         SignPlatform(id:"nio", name:"蔚来", emoji:"🚗", colorHex:"E6EEF5",
                      scheme:"", web:"https://www.nio.cn/", desc:"App社区签到"),
         SignPlatform(id:"12306", name:"铁路12306", emoji:"🚄", colorHex:"E6F0FF",
-                     scheme:"", web:"https://www.12306.cn/", desc:"会员签到")
+                     scheme:"", web:"https://www.12306.cn/", desc:"会员签到"),
+        // —— 支付 / 金融（补充）——
+        SignPlatform(id:"unionpay", name:"云闪付", emoji:"💳", colorHex:"FFE8E8",
+                     scheme:"upwallet://", web:"https://www.unionpay.com/", desc:"签到领红包"),
+        SignPlatform(id:"jdjr", name:"京东金融", emoji:"📈", colorHex:"FFECEC",
+                     scheme:"jdmobile://", web:"https://jr.jd.com/", desc:"签到领钢镚"),
+        SignPlatform(id:"ccblife", name:"建行生活", emoji:"🏦", colorHex:"EAF0FF",
+                     scheme:"", web:"http://www.ccb.com/", desc:"签到领券"),
+        SignPlatform(id:"commbank", name:"交通银行", emoji:"🏦", colorHex:"FFF0E0",
+                     scheme:"bocom://", web:"https://www.bankcomm.com/", desc:"签到领积分"),
+        SignPlatform(id:"ebank", name:"翼支付", emoji:"💠", colorHex:"E6F0FF",
+                     scheme:"", web:"https://www.bestpay.com.cn/", desc:"任务中心签到"),
+        // —— 极速版 / 现金类（补充）——
+        SignPlatform(id:"toutiao", name:"今日头条", emoji:"📰", colorHex:"FFECEC",
+                     scheme:"snssdk141://", web:"https://www.toutiao.com/", desc:"签到领金币"),
+        SignPlatform(id:"douyinlite", name:"抖音极速版", emoji:"🎵", colorHex:"EAEAEA",
+                     scheme:"snssdk2329://", web:"https://www.douyin.com/", desc:"签到领金币"),
+        SignPlatform(id:"fanqie", name:"番茄小说", emoji:"🍅", colorHex:"FFE6E0",
+                     scheme:"", web:"https://fanqienovel.com/", desc:"看书领金币"),
+        // —— 购物 / 生活（补充）——
+        SignPlatform(id:"tmall", name:"天猫", emoji:"🐱", colorHex:"FFE9E9",
+                     scheme:"tmall://", web:"https://www.tmall.com/", desc:"签到领积分"),
+        SignPlatform(id:"dewu", name:"得物", emoji:"👟", colorHex:"ECECF5",
+                     scheme:"dewuapp://", web:"https://www.dewu.com/", desc:"每日签到"),
+        SignPlatform(id:"dianping", name:"大众点评", emoji:"⭐", colorHex:"FFF4DE",
+                     scheme:"dianping://", web:"https://www.dianping.com/", desc:"签到领积分"),
+        SignPlatform(id:"jddread", name:"京东读书", emoji:"📖", colorHex:"FFF0E6",
+                     scheme:"", web:"https://read.jd.com/", desc:"签到领书"),
+        SignPlatform(id:"miwallet", name:"小米钱包", emoji:"📱", colorHex:"FFF0E6",
+                     scheme:"", web:"https://www.mi.com/", desc:"签到领现金"),
+        // —— 出行 / 公共事业（补充）——
+        SignPlatform(id:"hellobike", name:"哈啰出行", emoji:"🚲", colorHex:"E6F0FF",
+                     scheme:"hellobike://", web:"https://www.hellobike.com/", desc:"签到领奖励金"),
+        SignPlatform(id:"sgcc", name:"网上国网", emoji:"⚡", colorHex:"E4F2FF",
+                     scheme:"", web:"https://www.95598.cn/", desc:"签到攒积分"),
+        SignPlatform(id:"baidu", name:"百度", emoji:"🔍", colorHex:"E6EFFF",
+                     scheme:"baidu://", web:"https://www.baidu.com/", desc:"签到领积分")
     ]
 
     static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "alipay", "pdd", "xianyu"]
