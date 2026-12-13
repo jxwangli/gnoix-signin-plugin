@@ -107,6 +107,28 @@ enum BuiltinPlatforms {
                      scheme:"xiaodigu://pagejump?jump_url=https://app.xiaodigu.cn/mag/sign/v1/sign/view", web:"https://www.xiaodigu.cn/", desc:"每日签到领积分"),
         SignPlatform(id:"changan", name:"长安汽车", emoji:"🚗", colorHex:"E8EEFF",
                      scheme:"mosproject.vw://webpage?needlogin=false&url=https://mweb.mos.csvw.com/mos-mweb/app-misc/#/taskCenter", web:"https://www.changan.com.cn/", desc:"任务中心签到"),
+        // v1.1.31 新增：从「没事签个到 / 少数派」权威抓包清单(419行)补齐，落地页均为签到/任务页。
+        // 去掉一次性分享追踪 token，仅保留稳定的签到页路径，避免过期参数导致打不开。
+        SignPlatform(id:"iqiyi", name:"爱奇艺", emoji:"🍿", colorHex:"FFE9E9",
+                     scheme:"iqiyi://mobile/webview?url=https://vip.iqiyi.com/pcw_task.html", web:"https://www.iqiyi.com/", desc:"VIP会员签到任务"),
+        SignPlatform(id:"vipshop", name:"唯品会", emoji:"🛍️", colorHex:"FFE8EC",
+                     scheme:"vipshop://showWebview?url=https%3A%2F%2Fmst.vip.com%2FMNQg6Al5iqqRNrjbEp3ylw.php%3Fwapid%3Dmst_100012184%26_src%3Dmst%26mst_page_type%3Dguide", web:"https://www.vip.com/", desc:"每日签到领积分"),
+        SignPlatform(id:"tmall", name:"天猫", emoji:"🐱", colorHex:"FFE9E9",
+                     scheme:"tmall://page.tm/appLink?h5Url=https://pages.tmall.com/wow/go/mx-default/mx-business/7620699c5305458191b82af51826eaee", web:"https://www.tmall.com/", desc:"猫猫币签到"),
+        SignPlatform(id:"eleme", name:"饿了么", emoji:"🍜", colorHex:"E6F3FF",
+                     scheme:"eleme://web?action=ali.open.nav&module=h5&packageName=me.ele&fastmode=1&url=https://air.tb.ele.me/app/conch-page/svip-grade-home/home%3Fpha%3Dtrue%26wh_ttid%3Dnative", web:"https://www.ele.me/", desc:"会员中心签到领豆"),
+        SignPlatform(id:"fliggy", name:"飞猪旅行", emoji:"✈️", colorHex:"E8F2FF",
+                     scheme:"taobaotravel://smartbanner?params=%7B%22naviType%22%3A0%2C%22url%22%3A%22https%3A%2F%2Fmarket.m.taobao.com%2Fapp%2Ftrip%2Frx-mileage-center%2Fpages%2Fhome%3FtitleBarHidden%3D2%26disableNav%3DYES%22%7D", web:"https://www.fliggy.com/", desc:"签到领里程"),
+        SignPlatform(id:"ucbrowser", name:"UC浏览器", emoji:"🐦", colorHex:"FFECEC",
+                     scheme:"uclink://www.uc.cn/f11f7cb5d16fa0969d670c1eccc6053d?action=open_url&url=https%3A%2F%2Fbroccoli.uc.cn%2Fapps%2Fuc_welfare%2Froutes%2Fwelfare_piggy", web:"https://www.uc.cn/", desc:"签到领积分"),
+        SignPlatform(id:"didi", name:"滴滴出行", emoji:"🚕", colorHex:"FFE9E0",
+                     scheme:"onetravel://router/page/web?url=https%3A%2F%2Fv.didi.cn%2FeOMqRkW%3Fdchn%3DeOMqRkW%26banner%3D1", web:"https://www.didiglobal.com/", desc:"签到领券"),
+        SignPlatform(id:"toutiaolite", name:"头条极速版", emoji:"📰", colorHex:"FFEBEB",
+                     scheme:"snssdk35://polaris/proxy?scene_key=task_page", web:"https://www.toutiao.com/", desc:"签到领金币"),
+        SignPlatform(id:"zhuanzhuan", name:"转转", emoji:"🔄", colorHex:"E6F5EB",
+                     scheme:"zhuanzhuan://jump/core/web/jump?url=https%3A%2F%2Fm.zhuanzhuan.com%2Fplatform%2Fthirdchannel%2Findex.html%23%2FbrowseAndEarn%2Findex", web:"https://www.zhuanzhuan.com/", desc:"赚钱签到"),
+        SignPlatform(id:"youa", name:"一刻相册", emoji:"📷", colorHex:"E8F0FF",
+                     scheme:"youa://youa.com/url?url=https://pan.baidu.com/photo/wap/welfareCenter%3FopenVideoTask%3Dtrue", web:"https://pan.baidu.com/", desc:"签到领空间"),
     ]
 
     static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "pdd", "alipay"]
@@ -199,7 +221,9 @@ enum PlatformCategory: String, CaseIterable {
         // —— v1.1.29 新增 ——
         "mgtv":.video, "qqreader":.info, "dotao":.shopping, "douyin":.video,
         "starrail":.info, "aliyun":.utility, "xuexi":.info, "ddxq":.life,
-        "xiaodigu":.life, "changan":.utility
+        "xiaodigu":.life, "changan":.utility,
+        // —— v1.1.31 新增 ——
+        "zhuanzhuan":.shopping, "youa":.cloud
     ]
 
     /// 分类展示图标（SF Symbols）

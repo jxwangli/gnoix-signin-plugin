@@ -8,14 +8,17 @@ import Foundation
 enum SignGuide {
     /// 有直达签到页 deep link 的平台（点击即落到签到页，无需指路）。
     /// scheme 来自公开抓包库，均为官方活动页结构；若个别活动下线，openApp 会自动降级网页。
-    // v1.1.30：34 个平台均有权威抓包签到清单依据，scheme 完整、路径为签到/任务页。
+    // v1.1.31：44 个平台均有权威抓包签到清单依据，scheme 完整、路径为签到/任务页。
     static let directIDs: Set<String> = [
         "jd", "smzdm", "taobao", "pdd", "youku", "baidumap", "cainiao",
         "aliyundrive", "miyoushe", "ccb", "cmb", "icbc", "ximalaya", "ccblife",
         "alipay", "unionpay", "weibo", "kuaishou", "dewu", "gaode", "jdjr",
         "xianyu", "meituan", "baidupanet",
         "mgtv", "qqreader", "dotao", "douyin", "starrail", "aliyun", "xuexi", "ddxq",
-        "xiaodigu", "changan"
+        "xiaodigu", "changan",
+        // v1.1.31 新增（权威抓包清单落地页为签到/任务页）
+        "iqiyi", "vipshop", "tmall", "eleme", "fliggy",
+        "ucbrowser", "didi", "toutiaolite", "zhuanzhuan", "youa"
     ]
 
     static func isDirect(_ p: SignPlatform) -> Bool { directIDs.contains(p.id) }
@@ -136,6 +139,11 @@ enum SignGuide {
         "picacomic": "我的 → 每日签到领成长值",
         "jddread": "我的 → 签到领书券",
         "miwallet": "我的 → 签到领现金",
+        // v1.1.31 新增
+        "vipshop": "我的 → 会员中心 → 每日签到",
+        "tmall": "我的 → 天猫积分 → 猫猫币签到",
+        "zhuanzhuan": "我的 → 赚钱任务 → 每日签到",
+        "youa": "我的 → 福利中心 → 签到领空间",
     ]
 
     static func guide(for p: SignPlatform) -> String {
