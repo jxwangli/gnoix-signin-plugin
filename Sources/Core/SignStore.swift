@@ -7,11 +7,18 @@ import GnoixPluginKit
 final class SignStore: ObservableObject {
     private let prefs: GnoixPreferencesProviding
     private let prefKey = "signin.state.v1"
+    private let crumbKey = "signin.crumb.v1"
 
     @Published var state: SignState
 
+    /// 启动时读到的「上次运行最后一步」标记（崩溃诊断用）。
+    /// 正常退出会停在 APP_READY；若停在 PLATFORM_* 说明上次崩在平台页渲染。
+    let diagnosticStage: String
+
     init(context: GnoixModuleContext) {
         self.prefs = context.preferences
+        self.diagnosticStage = prefs.string(forKey: crumbKey) ?? "（无记录）"
+        prefs.set("APP_LAUNCH", forKey: crumbKey)
         if let raw = prefs.string(forKey: prefKey),
            let data = raw.data(using: .utf8),
            var decoded = try? JSONDecoder().decode(SignState.self, from: data) {
@@ -92,6 +99,10 @@ final class SignStore: ObservableObject {
               let raw = String(data: data, encoding: .utf8) else { return }
         prefs.set(raw, forKey: prefKey)
     }
+
+    /// 记录当前运行到哪一步（同步写盘，崩溃前一刻的位置也会留下）。
+    /// 用于定位平台页闪退：重启后「我的」页显示上次停留的阶段。
+    func trace(_ stage: String) { prefs.set(stage, forKey: crumbKey) }
 
     // MARK: - 查询
     func platform(id: String) -> SignPlatform? { state.platforms.first { $0.id == id } }

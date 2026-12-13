@@ -63,6 +63,9 @@ struct PlatformListView: View {
                     .padding(.bottom, 24)
                 }
                 .background(AppTheme.bg.ignoresSafeArea())
+                // 平台页整屏渲染完成才写这个标记；若崩溃后重启，
+                // 「我的」页仍显示旧标记（如 PLATFORM:搜索框 / PLATFORM:分组xxx），即可定位。
+                .task { store.trace("平台页-渲染完成-OK") }
             }
             .navigationTitle("支持的 App")
             .navigationBarTitleDisplayMode(.inline)
@@ -90,7 +93,8 @@ struct PlatformListView: View {
 
     // MARK: 搜索框
     private var searchBox: some View {
-        HStack(spacing: 8) {
+        let _ = store.trace("平台页:搜索框")
+        return HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").foregroundColor(AppTheme.ink2)
             TextField("搜索 App 名称", text: $searchText)
                 .font(.subheadline).foregroundColor(AppTheme.ink)
@@ -107,7 +111,8 @@ struct PlatformListView: View {
 
     // MARK: 分类 chips（横向滚动，对齐参考图）
     private var chipRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        let _ = store.trace("平台页:分类chips")
+        return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 9) {
                 chip(.all, title: "全部")
                 chip(.selected, title: "已选 \(store.selectedPlatforms.count)")
@@ -139,6 +144,7 @@ struct PlatformListView: View {
 
     // MARK: 分类卡片（可折叠）
     private func groupCard(_ group: PlatformGroup) -> some View {
+        let _ = store.trace("平台页:分组[\(group.category.rawValue)]")
         let isOpen = searching || categoryFiltering || expanded.contains(group.id)
         let selCount = group.platforms.filter { store.isSelected($0.id) }.count
         return VStack(alignment: .leading, spacing: 0) {
@@ -188,6 +194,7 @@ struct PlatformListView: View {
 
     // MARK: 平台行（带「N 人已添加」）
     private func platformRow(_ p: SignPlatform) -> some View {
+        let _ = store.trace("平台页:行[\(p.id)]")
         let on = store.isSelected(p.id)
         return HStack(spacing: 12) {
             PlatformIconView(platform: p, size: 38)
