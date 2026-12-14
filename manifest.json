@@ -1,11 +1,11 @@
 {
   "id": "signin",
   "name": "签到清单",
-  "version": "1.1.39",
+  "version": "1.1.40",
   "apiVersion": 1,
   "entryClass": "GnoixSignInPlugin",
   "binaryPath": "SignInPlugin.framework/SignInPlugin",
   "author": "轻简签到 · 本地清单 + 接力唤起，不碰账号密码",
-  "details": "签到清单插件：58个平台，点「去签到」唤起对应App直达签到页。链接依据「没事签个到」权威抓包签到清单(419行/168条签到scheme)；v1.1.39补齐权威清单遗漏的14个有签到落地页、iOS scheme完整的平台(腾讯视频/小米商城/王者营地/和平营地/美团外卖/阿里巴巴1688/中国移动/中国联通/中国移动广东/中国移动云盘/手机QQ/肯德基/京喜/顺丰速运，均去一次性token)；v1.1.38依据崩溃堆栈根治点平台闪退；v1.1.31补入10个遗漏入口。落地以各App实际为准，仅做跳转，不代签、不碰账号密码。",
+  "details": "签到清单插件：58个平台，点「去签到」唤起对应App直达签到页。链接依据「没事签个到」权威抓包签到清单(419行/168条签到scheme)；v1.1.40清理崩溃诊断/云端链接等无效代码并把平台页恢复为分类分组+官方图标的卡片列表；v1.1.39补齐权威清单遗漏的14个签到平台；v1.1.38依据崩溃堆栈根治点平台闪退。落地以各App实际为准，仅做跳转，不代签、不碰账号密码。",
   "updateURL": "https://api.github.com/repos/jxwangli/gnoix-signin-plugin/releases/latest"
 }

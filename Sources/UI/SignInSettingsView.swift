@@ -22,7 +22,6 @@ struct SignInSettingsView: View {
     @State private var remindTime: Date = Date()
     @State private var remindEnabled = true
     @State private var updateResult: String?
-    @State private var toast: String?
 
     var body: some View {
         NavigationStack {
@@ -49,17 +48,6 @@ struct SignInSettingsView: View {
                     var cal = Calendar.current.dateComponents([.year, .month, .day], from: Date())
                     cal.hour = h; cal.minute = m
                     if let d = Calendar.current.date(from: cal) { remindTime = d }
-                }
-            }
-            .overlay(alignment: .bottom) {
-                if let toast = toast {
-                    Text(toast).font(.subheadline)
-                        .foregroundColor(AppTheme.ink)
-                        .padding(.horizontal, 16).padding(.vertical, 10)
-                        .background(AppTheme.card, in: Capsule())
-                        .overlay(Capsule().stroke(AppTheme.stroke, lineWidth: 1))
-                        .shadow(radius: 6)
-                        .padding(.bottom, 24)
                 }
             }
         }
@@ -107,18 +95,9 @@ struct SignInSettingsView: View {
             HStack {
                 Text("当前版本").foregroundColor(AppTheme.ink)
                 Spacer()
-                Text("v1.1.39").font(.title3.weight(.bold)).foregroundColor(AppTheme.accent)
+                Text("v1.1.40").font(.title3.weight(.bold)).foregroundColor(AppTheme.accent)
             }
             Divider().background(AppTheme.stroke)
-            HStack(alignment: .top) {
-                Text("上次运行到").foregroundColor(AppTheme.ink)
-                Spacer()
-                Text(store.diagnosticStage)
-                    .font(.caption2.weight(.semibold)).foregroundColor(AppTheme.accent)
-                    .multilineTextAlignment(.trailing).lineLimit(3)
-            }
-            Text("若上次点「平台」闪退，请把上面「上次运行到」的内容截图发我，可精确定位崩溃点。")
-                .font(.caption2).foregroundColor(AppTheme.ink2)
             Text("只送到签到门口，不碰账号密码，不做代签。")
                 .font(.caption).foregroundColor(AppTheme.ink2)
         }
@@ -183,7 +162,7 @@ struct SignInSettingsView: View {
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.39"
+                    let current = "1.1.40"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {
@@ -208,8 +187,4 @@ struct SignInSettingsView: View {
         return false
     }
 
-    private func showToast(_ msg: String) {
-        toast = msg
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { toast = nil }
-    }
 }

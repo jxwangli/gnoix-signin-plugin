@@ -2,44 +2,117 @@ import Foundation
 import SwiftUI
 import GnoixPluginKit
 
-/// 平台页（v1.1.38 极简止血版）：
-/// 连续多版「点平台闪退」，诊断 trace 停在「平台页:body」附近。
-/// 静态排查已排除：重复 id / 越界 / 图标损坏 / 颜色解析 / 主题注入 / 强解包。
-/// 本版把平台页砍到最保守：ScrollView + VStack + ForEach(下标 id) + 纯 Text 行，
-/// 去掉 NavigationStack / List / 分类 chips / 图标资源加载 / SignGuide.guide / 搜索焦点，
-/// 只保留核心「显示平台名 + 点击勾选」。逐层埋 trace，崩溃后到「我的」页看停在哪一层。
+/// 平台页（v1.1.40 美化版）：
+/// 恢复分类分组 + 官方图标 + 卡片列表，观感对齐主页「轻松签到」。
+/// 安全约束（v1.1.38 闪退根治成果，务必保留）：
+/// 1. 分类用纯函数 groupByCategory → PlatformCategory.of（纯 switch），
+///    绝不引入 static let 字典/数组的懒初始化（idMap 静态懒初始化曾在动态库触发 SIGTRAP）。
+/// 2. ForEach 一律用下标 offset 做 id，兜住历史脏数据的重复 id，杜绝视图构建崩溃。
+/// 3. 配色用固定 AppTheme，不注入 colorScheme environment、不用宿主材质。
+/// 4. 图标走 PlatformIconView（bundle 资源 + emoji 兜底），不依赖网络。
 @MainActor
 struct PlatformListView: View {
     @ObservedObject var store: SignStore
     let theme: GnoixThemeProviding
 
     private var platforms: [SignPlatform] { store.uniquePlatforms }
+    private var groups: [PlatformGroup] { groupByCategory(platforms) }
 
     var body: some View {
-        let _ = store.trace("平台页:body")
-        return ScrollView {
-            VStack(spacing: 10) {
-                ForEach(Array(platforms.enumerated()), id: \.offset) { idx, p in
-                    platformRow(p, idx: idx)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                headerCard
+                ForEach(groups) { group in
+                    groupSection(group)
                 }
             }
             .padding(16)
         }
-        .background(AppTheme.bg)
-        .task { store.trace("平台页-渲染完成-OK") }
+        .background(AppTheme.bg.ignoresSafeArea())
     }
 
-    private func platformRow(_ p: SignPlatform, idx: Int) -> some View {
-        let _ = store.trace("平台页:行[\(idx)]\(p.id)")
-        return HStack(spacing: 10) {
-            Text(p.emoji).font(.title3)
-            Text(p.name).font(.subheadline).foregroundColor(AppTheme.ink)
-            Spacer()
-            if store.isSelected(p.id) {
-                Text("✓").font(.subheadline.weight(.bold)).foregroundColor(AppTheme.done)
+    // MARK: 顶部说明卡
+    private var headerCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 9).fill(AppTheme.iconYellow)
+                    Image(systemName: "square.grid.2x2.fill")
+                        .font(.system(size: 15, weight: .bold)).foregroundColor(.white)
+                }
+                .frame(width: 30, height: 30)
+                Text("全部平台").font(.system(size: 17, weight: .bold))
+                    .foregroundColor(AppTheme.ink)
+                Spacer()
+                Text("\(platforms.count) 个")
+                    .font(.caption2.weight(.semibold)).foregroundColor(AppTheme.accent)
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(AppTheme.accentSoft, in: Capsule())
+            }
+            Text("点平台可加入或移出「我的签到」；加入后到「签到」页一键直达签到入口。")
+                .font(.caption).foregroundColor(AppTheme.ink2)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(cardBackground)
+    }
+
+    // MARK: 单个分类分组
+    private func groupSection(_ group: PlatformGroup) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 7) {
+                Image(systemName: group.category.icon)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(AppTheme.accent)
+                Text(group.category.rawValue)
+                    .font(.system(size: 15, weight: .bold)).foregroundColor(AppTheme.ink)
+                Text("\(group.platforms.count)")
+                    .font(.caption2.weight(.semibold)).foregroundColor(AppTheme.ink2)
+                Spacer()
+            }
+            .padding(.horizontal, 2)
+
+            VStack(spacing: 8) {
+                ForEach(Array(group.platforms.enumerated()), id: \.offset) { _, p in
+                    platformRow(p)
+                }
             }
         }
+    }
+
+    // MARK: 平台卡片行
+    private func platformRow(_ p: SignPlatform) -> some View {
+        let selected = store.isSelected(p.id)
+        return HStack(spacing: 12) {
+            PlatformIconView(platform: p, size: 38)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(p.name).font(.subheadline.weight(.semibold))
+                    .foregroundColor(AppTheme.ink)
+                Text(p.desc).font(.caption2).foregroundColor(AppTheme.ink2)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 4)
+
+            Image(systemName: selected ? "checkmark.circle.fill" : "plus.circle")
+                .font(.system(size: 21))
+                .foregroundColor(selected ? AppTheme.done : AppTheme.ink2)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .background(
+            RoundedRectangle(cornerRadius: 13)
+                .fill(selected ? AppTheme.doneCard : AppTheme.card)
+                .overlay(RoundedRectangle(cornerRadius: 13).stroke(AppTheme.stroke, lineWidth: 1))
+        )
         .contentShape(Rectangle())
         .onTapGesture { store.toggleSelect(p.id) }
+        .accessibilityLabel("\(p.name)，\(selected ? "已加入" : "未加入")")
+    }
+
+    private var cardBackground: some View {
+        RoundedRectangle(cornerRadius: AppTheme.radius)
+            .fill(AppTheme.card)
+            .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
+            .shadow(color: AppTheme.stroke.opacity(0.45), radius: 4, x: 0, y: 2)
     }
 }

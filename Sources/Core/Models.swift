@@ -26,7 +26,6 @@ struct SignState: Codable {
     var platforms: [SignPlatform] = []
     var remindTime: String = "21:00"
     var remindEnabled: Bool = true
-    var cloudURL: String = ""
 }
 
 /// 内置常用平台（scheme 走 App，web 走网页兜底）

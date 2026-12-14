@@ -2,7 +2,7 @@ import Foundation
 import UIKit
 import UserNotifications
 
-/// 唤起 App / 打开网页 / 本地通知 / 云端链接，集中在这里。
+/// 唤起 App / 打开网页 / 本地通知 / 检查更新，集中在这里。
 enum SignServices {
 
     /// 唤起目标 App 的签到页。用 UIApplication.open，不依赖 canOpenURL 白名单，
@@ -76,20 +76,4 @@ enum SignServices {
         }.resume()
     }
 
-    /// 拉取云端链接配置：[{"id":"jd","scheme":"...","web":"..."}]
-    static func fetchCloudLinks(urlString: String, completion: @escaping (Result<[[String: String]], Error>) -> Void) {
-        guard let url = URL(string: urlString) else {
-            completion(.failure(NSError(domain: "signin", code: -1, userInfo: [NSLocalizedDescriptionKey: "地址无效"])))
-            return
-        }
-        URLSession.shared.dataTask(with: url) { data, _, err in
-            if let err = err { completion(.failure(err)); return }
-            guard let data = data,
-                  let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: String]] else {
-                completion(.failure(NSError(domain: "signin", code: -2, userInfo: [NSLocalizedDescriptionKey: "格式错误"])))
-                return
-            }
-            completion(.success(arr))
-        }.resume()
-    }
 }
