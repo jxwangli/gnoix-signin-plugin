@@ -18,7 +18,10 @@ enum SignGuide {
         "xiaodigu", "changan",
         // v1.1.31 新增（权威抓包清单落地页为签到/任务页）
         "iqiyi", "vipshop", "tmall", "eleme", "fliggy",
-        "ucbrowser", "didi", "toutiaolite", "zhuanzhuan", "youa"
+        "ucbrowser", "didi", "toutiaolite", "zhuanzhuan", "youa",
+        // v1.1.39 补齐遗漏（权威清单标注签到、落地页为签到/任务页、去一次性token）
+        "tencentvideo", "xiaomi", "wangzheyingdi", "hepingyingdi", "meituanwaimai",
+        "ali1688", "cmcc", "unicom", "gmcchh", "cmmcloud", "qq", "kfc", "jingxi", "sf"
     ]
 
     static func isDirect(_ p: SignPlatform) -> Bool { directIDs.contains(p.id) }
@@ -144,6 +147,18 @@ enum SignGuide {
         "tmall": "我的 → 天猫积分 → 猫猫币签到",
         "zhuanzhuan": "我的 → 赚钱任务 → 每日签到",
         "youa": "我的 → 福利中心 → 签到领空间",
+        // v1.1.39 补齐遗漏
+        "xiaomi": "我的 → 米金星球 → 每日签到",
+        "wangzheyingdi": "活动中心 → 每日签到",
+        "hepingyingdi": "活动 → 每日签到",
+        "meituanwaimai": "我的 → 神会员 → 签到领红包",
+        "ali1688": "我的 → 元宝签到 → 每日签到",
+        "gmcchh": "我的 → 签到领积分",
+        "cmmcloud": "我的 → 云朵签到",
+        "qq": "动态 → 日签卡打卡",
+        "kfc": "我的 → 签到领红包券",
+        "jingxi": "我的 → 签到得现金",
+        "sf": "我的 → 签到有礼",
     ]
 
     static func guide(for p: SignPlatform) -> String {

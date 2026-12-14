@@ -107,7 +107,7 @@ struct SignInSettingsView: View {
             HStack {
                 Text("当前版本").foregroundColor(AppTheme.ink)
                 Spacer()
-                Text("v1.1.38").font(.title3.weight(.bold)).foregroundColor(AppTheme.accent)
+                Text("v1.1.39").font(.title3.weight(.bold)).foregroundColor(AppTheme.accent)
             }
             Divider().background(AppTheme.stroke)
             HStack(alignment: .top) {
@@ -183,7 +183,7 @@ struct SignInSettingsView: View {
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.38"
+                    let current = "1.1.39"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {

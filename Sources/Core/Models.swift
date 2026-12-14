@@ -129,6 +129,35 @@ enum BuiltinPlatforms {
                      scheme:"zhuanzhuan://jump/core/web/jump?url=https%3A%2F%2Fm.zhuanzhuan.com%2Fplatform%2Fthirdchannel%2Findex.html%23%2FbrowseAndEarn%2Findex", web:"https://www.zhuanzhuan.com/", desc:"赚钱签到"),
         SignPlatform(id:"youa", name:"一刻相册", emoji:"📷", colorHex:"E8F0FF",
                      scheme:"youa://youa.com/url?url=https://pan.baidu.com/photo/wap/welfareCenter%3FopenVideoTask%3Dtrue", web:"https://pan.baidu.com/", desc:"签到领空间"),
+        // v1.1.39 补齐权威抓包清单遗漏：14个有签到落地页、iOS scheme 完整的平台（去一次性token）
+        SignPlatform(id:"tencentvideo", name:"腾讯视频", emoji:"🍿", colorHex:"E4F2FF",
+                     scheme:"tenvideo2://?action=10&openurl=https://film.video.qq.com/x/grade/", web:"https://v.qq.com/", desc:"VIP会员签到"),
+        SignPlatform(id:"xiaomi", name:"小米商城", emoji:"📱", colorHex:"FFECEC",
+                     scheme:"mishop://m.mi.com/p?pid=262&scheme=h5", web:"https://www.mi.com/", desc:"米金星球签到"),
+        SignPlatform(id:"wangzheyingdi", name:"王者营地", emoji:"⚔️", colorHex:"ECECF5",
+                     scheme:"smobagamehelper://web?url=https%3A%2F%2Fcamp.qq.com%2Fh5%2Fwebdist%2Fact-center%2Findex.html%3FisNavigationBarHidden%3D1%23%2F", web:"https://camp.qq.com/", desc:"营地每日签到"),
+        SignPlatform(id:"hepingyingdi", name:"和平营地", emoji:"🎯", colorHex:"E8F5EB",
+                     scheme:"pggamehelper://webopenapi?action=20002&url=https://c.gp.qq.com/camp/activity/index?platid=0", web:"https://gp.qq.com/", desc:"营地活动签到"),
+        SignPlatform(id:"meituanwaimai", name:"美团外卖", emoji:"🛵", colorHex:"FFF3D6",
+                     scheme:"meituanwaimai://waimai.meituan.com/browser?inner_url=https%3A%2F%2Fmarket.waimai.meituan.com%2Fgd2%2Fwm%2F32tetb%3Fel_biz%3Dwaimai%26el_page%3Dgundam.loader%26gundam_id%3D32tetb%26tenant%3Dgundam", web:"https://waimai.meituan.com/", desc:"神会员签到"),
+        SignPlatform(id:"ali1688", name:"阿里巴巴1688", emoji:"📦", colorHex:"FFF0E6",
+                     scheme:"wireless1688://mindx.1688.com/default/default/Y2znZE8A2NZFNceNAWzx/index.html?wh_pid=1948483&wh_pha=true&__am_web_plugin__=0&__pageId__=1948483&__removesafearea__=1&__existtitle__=1&__am_main_web__=1", web:"https://www.1688.com/", desc:"元宝签到"),
+        SignPlatform(id:"cmcc", name:"中国移动", emoji:"📶", colorHex:"E6F0FF",
+                     scheme:"cn.10086.app://url=https://wx.10086.cn/qwhdsso/login?dlwmh=true&actUrl=https%3A%2F%2Fwx.10086.cn%2Fqwhdhub%2Fpointclock%2F1023021501", web:"https://www.10086.cn/", desc:"签到领和包积分"),
+        SignPlatform(id:"unicom", name:"中国联通", emoji:"📶", colorHex:"E4F2FF",
+                     scheme:"chinaunicom://?open={%22openType%22:%22url%22,%22title%22:%22%22,%22openUrl%22:%22https://u.10010.cn/qAqFT?mobileA=10010&businessName=%E7%AD%BE%E5%88%B0%E6%9C%89%E7%A4%BC&businessCode=40010%22,%22actCode%22:%22%22}", web:"https://www.10010.com/", desc:"签到有礼"),
+        SignPlatform(id:"gmcchh", name:"中国移动广东", emoji:"📶", colorHex:"E6F0FF",
+                     scheme:"gmcchhapp://main?functionCode=GMCCAPP_003_004&relateId=2|appLogin|https%3A%2F%2Fgd.10086.cn%2Fgmccapp%2Fconfactpage%2FsignInNew%2Findex.html", web:"https://gd.10086.cn/", desc:"签到领积分"),
+        SignPlatform(id:"cmmcloud", name:"中国移动云盘", emoji:"☁️", colorHex:"E6F0FF",
+                     scheme:"mcloud://main/webView?params=eyJ0aXRsZSI6IiIsImxpbmtVcmwiOiJodHRwczovL2NhaXl1bi5mZWl4aW4uMTAwODYuY246NzA3MS9wb3J0YWwvbmV3c2lnbmluL2luZGV4Lmh0bWw/c291cmNlaWQ9MTA5NSZ0b2tlbj0jc3NvVG9rZW4jIn0=", web:"https://yun.10086.cn/", desc:"云朵签到"),
+        SignPlatform(id:"qq", name:"手机QQ", emoji:"🐧", colorHex:"E4F2FF",
+                     scheme:"mqqapi://forward/url?version=1&src_type=web&url_prefix=aHR0cHM6Ly90aS5xcS5jb20vc2lnbmluL3B1YmxpYy9pbmRleC5odG1sP193dj0xMDkwNTI4MTYxJl93d3Y9MTM=", web:"https://ti.qq.com/", desc:"日签卡打卡"),
+        SignPlatform(id:"kfc", name:"肯德基", emoji:"🍗", colorHex:"FFF0E0",
+                     scheme:"kfcapplinkurl://menu?action=%7B%22url%22%3A%22kfcapplinkurl%3A%2F%2Ft1%2FKFC_Taro_RedPacket%2F%40%2Fkfc%2ForderRedpacket%2Findex%22%7D", web:"https://www.kfc.com.cn/", desc:"签到领红包券"),
+        SignPlatform(id:"jingxi", name:"京喜", emoji:"🎁", colorHex:"FFEBEB",
+                     scheme:"jdlite://virtual?params=%7B%22category%22%3A%22jump%22%2C%22des%22%3A%22m%22%2C%22url%22%3A%22https%3A%2F%2Fdaily-redpacket.jd.com%2F%3FactivityId%3D9WA12jYGulArzWS7vcrwhw%22%7D", web:"https://youhui.jd.com/", desc:"签到得现金"),
+        SignPlatform(id:"sf", name:"顺丰速运", emoji:"📦", colorHex:"E8F5EB",
+                     scheme:"com.sf-express://openApp/?schemeParams=%7B%22params%22%3A%7B%22title%22%3A%22%E7%AD%BE%E5%88%B0%E6%9C%89%E7%A4%BC%22%2C%22source%22%3A%7B%22uri%22%3A%22https%3A%2F%2Fmcs-mimp-web.sf-express.com%2Fmcs-mimp%2Fshare%2Fapp%2FshareRedirect%22%7D%2C%22needSign%22%3Atrue%2C%22needReqTime%22%3A%220%22%2C%22isEncode%22%3Atrue%2C%22extendNoSign%22%3A%22%26source%3DSFAPP%22%7D%2C%22needLogin%22%3Atrue%2C%22pageRoute%22%3A%22WedViewPage%22%7D", web:"https://www.sf-express.com/", desc:"签到有礼"),
     ]
 
     static let defaultSelected: [String] = ["smzdm", "jd", "taobao", "pdd", "alipay"]
@@ -191,14 +220,14 @@ enum PlatformCategory: String, CaseIterable {
         // 购物电商
         case "smzdm", "jd", "taobao", "pdd", "xianyu", "vipshop", "suning", "jdhealth",
              "tmall", "dewu", "etao", "daojia", "jddread", "xiaomiyoupin",
-             "dotao", "heyTap", "zhuanzhuan":
+             "dotao", "heyTap", "zhuanzhuan", "xiaomi", "ali1688", "jingxi":
             return .shopping
         // 生鲜超市
         case "duodian", "hema", "dingdong", "ddxq":
             return .fresh
         // 生活服务
         case "meituan", "eleme", "dianping", "cainiao", "keep", "damai",
-             "mimotion", "xiaodigu":
+             "mimotion", "xiaodigu", "meituanwaimai", "kfc":
             return .life
         // 金融支付
         case "alipay", "unionpay", "jdjr", "ebank", "miwallet", "ccblife":
@@ -212,17 +241,18 @@ enum PlatformCategory: String, CaseIterable {
         case "bilibili", "douyin", "douyinlite", "kuaishou", "iqiyi", "youku",
              "tencentvideo", "mango", "mgtv", "neteasemusic", "netease", "miguvideo",
              "ximalaya", "ixigua", "qishui", "huoshan", "hongguoduanju",
-             "changdutingshu", "kuaishoulite", "kgqq", "acfun", "wzyd", "picacomic":
+             "changdutingshu", "kuaishoulite", "kgqq", "acfun", "wzyd", "picacomic",
+             "wangzheyingdi", "hepingyingdi":
             return .video
         // 资讯阅读
         case "weibo", "zhihu", "xiaohongshu", "toutiao", "baidu", "fanqie", "weread",
              "baidulite", "toutiaolite", "wukongbrowser", "ucbrowser", "miyoushe",
              "tieba", "duokan", "ireader", "oneplus", "meizu", "v2ex", "csdn",
-             "pojie", "starrail", "xuexi", "qqreader":
+             "pojie", "starrail", "xuexi", "qqreader", "qq":
             return .info
         // 出行旅游
         case "gaode", "didi", "hellobike", "ctrip", "qunar", "fliggy", "12306",
-             "airchina", "ceair", "csair", "nio", "ly", "baidumap":
+             "airchina", "ceair", "csair", "nio", "ly", "baidumap", "sf":
             return .travel
         // 网盘工具
         case "baidupanet", "quark", "aliyundrive", "youdaonote", "qqbrowser",
@@ -230,7 +260,7 @@ enum PlatformCategory: String, CaseIterable {
             return .cloud
         // 运营商/公共
         case "cmcc", "unicom", "telecom", "sgcc", "moji", "aliyun", "wps",
-             "changan":
+             "changan", "gmcchh", "cmmcloud":
             return .utility
         default:
             return .other
