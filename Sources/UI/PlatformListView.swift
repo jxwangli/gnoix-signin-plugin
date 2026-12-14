@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 import GnoixPluginKit
 
-/// 平台页（v1.1.40 美化版）：
+/// 平台页（v1.1.41 美化版）：
 /// 恢复分类分组 + 官方图标 + 卡片列表，观感对齐主页「轻松签到」。
 /// 安全约束（v1.1.38 闪退根治成果，务必保留）：
 /// 1. 分类用纯函数 groupByCategory → PlatformCategory.of（纯 switch），
@@ -14,6 +14,8 @@ import GnoixPluginKit
 struct PlatformListView: View {
     @ObservedObject var store: SignStore
     let theme: GnoixThemeProviding
+
+    @State private var showManage = false
 
     private var platforms: [SignPlatform] { store.uniquePlatforms }
     private var groups: [PlatformGroup] { groupByCategory(platforms) }
@@ -29,6 +31,9 @@ struct PlatformListView: View {
             .padding(16)
         }
         .background(AppTheme.bg.ignoresSafeArea())
+        .sheet(isPresented: $showManage) {
+            PlatformManageView(store: store)
+        }
     }
 
     // MARK: 顶部说明卡
@@ -48,8 +53,15 @@ struct PlatformListView: View {
                     .font(.caption2.weight(.semibold)).foregroundColor(AppTheme.accent)
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(AppTheme.accentSoft, in: Capsule())
+                Button { showManage = true } label: {
+                    Text("管理").font(.caption2.weight(.semibold))
+                }
+                .foregroundColor(AppTheme.accent)
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .background(AppTheme.accentSoft, in: Capsule())
             }
-            Text("点平台可加入或移出「我的签到」；加入后到「签到」页一键直达签到入口。")
+            Text("点平台可加入或移出「我的签到」；加入后到「签到」页一键直达签到入口。点「管理」可编辑跳转链接、添加或删除自定义平台。")
+
                 .font(.caption).foregroundColor(AppTheme.ink2)
         }
         .padding(14)

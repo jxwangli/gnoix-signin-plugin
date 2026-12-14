@@ -14,7 +14,7 @@ struct PlatformManageView: View {
             List {
                 ForEach(groupByCategory(store.uniquePlatforms)) { group in
                     Section {
-                        ForEach(group.platforms) { p in
+                        ForEach(Array(group.platforms.enumerated()), id: \.offset) { _, p in
                             HStack(spacing: 12) {
                                 PlatformIconView(platform: p, size: 30)
                                 VStack(alignment: .leading, spacing: 1) {
