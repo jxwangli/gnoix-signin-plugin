@@ -171,7 +171,7 @@ struct SignInRootView: View {
         .padding(16)
         .background(
             RoundedRectangle(cornerRadius: AppTheme.radius)
-                .fill(finished ? AppTheme.doneCard : AppTheme.glassFill)
+                .fill(finished ? AnyShapeStyle(AppTheme.doneCard) : AnyShapeStyle(AppTheme.glassFill))
                 .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.glassBorder, lineWidth: 1.2))
                 .shadow(color: Color(hex: "9AA8BC").opacity(0.22), radius: 10, x: 0, y: 5)
         )

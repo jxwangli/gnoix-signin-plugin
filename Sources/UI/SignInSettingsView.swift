@@ -138,9 +138,9 @@ struct SignInSettingsView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 9)
-        .background(active ? AppTheme.accentSoft : AppTheme.glassFill, in: RoundedRectangle(cornerRadius: 12))
+        .background(active ? AnyShapeStyle(AppTheme.accentSoft) : AnyShapeStyle(AppTheme.glassFill), in: RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12)
-            .stroke(active ? AppTheme.accent : AppTheme.glassBorder, lineWidth: active ? 1.5 : 1))
+            .stroke(active ? AnyShapeStyle(AppTheme.accent) : AnyShapeStyle(AppTheme.glassBorder), lineWidth: active ? 1.5 : 1))
         .foregroundColor(active ? AppTheme.accent : AppTheme.ink)
         .onTapGesture {
             var cal = Calendar.current.dateComponents([.year, .month, .day], from: Date())

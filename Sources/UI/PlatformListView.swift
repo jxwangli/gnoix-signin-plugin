@@ -114,7 +114,7 @@ struct PlatformListView: View {
         .padding(.horizontal, 12).padding(.vertical, 10)
         .background(
             RoundedRectangle(cornerRadius: 15)
-                .fill(selected ? AppTheme.doneCard : AppTheme.glassFill)
+                .fill(selected ? AnyShapeStyle(AppTheme.doneCard) : AnyShapeStyle(AppTheme.glassFill))
                 .overlay(RoundedRectangle(cornerRadius: 15).stroke(AppTheme.glassBorder, lineWidth: 1.2))
                 .shadow(color: Color(hex: "9AA8BC").opacity(0.18), radius: 6, x: 0, y: 3)
         )
