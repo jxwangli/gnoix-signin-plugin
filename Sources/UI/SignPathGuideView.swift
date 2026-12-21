@@ -49,8 +49,8 @@ struct SignPathGuideView: View {
                 }
             }
             .padding(12)
-            .background(AppTheme.card, in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(AppTheme.stroke, lineWidth: 1))
+            .background(AppTheme.glassFill, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(AppTheme.glassBorder, lineWidth: 1.2))
 
             // 说明
             HStack(alignment: .top, spacing: 8) {
@@ -68,8 +68,8 @@ struct SignPathGuideView: View {
                         .foregroundColor(AppTheme.ink)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
-                        .background(AppTheme.card, in: Capsule())
-                        .overlay(Capsule().stroke(AppTheme.stroke, lineWidth: 1))
+                        .background(AppTheme.glassFill, in: Capsule())
+                        .overlay(Capsule().stroke(AppTheme.glassBorder, lineWidth: 1))
                 }
                 Button {
                     SignServices.openApp(platform)
@@ -87,6 +87,6 @@ struct SignPathGuideView: View {
             }
         }
         .padding(20)
-        .background(AppTheme.bg)
+        .background(GlassBackground())
     }
 }

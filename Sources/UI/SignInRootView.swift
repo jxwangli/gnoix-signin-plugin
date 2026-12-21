@@ -46,7 +46,7 @@ struct SignInRootView: View {
                     .padding(.top, 4)
                     .padding(.bottom, relayActive ? 110 : 32)
                 }
-                .background(AppTheme.bg.ignoresSafeArea())
+                .background(GlassBackground())
 
                 if relayActive { relayBar }
 
@@ -54,10 +54,12 @@ struct SignInRootView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill").foregroundColor(AppTheme.done)
                         Text(msg).font(.subheadline.weight(.semibold))
+                            .foregroundColor(AppTheme.ink)
                     }
                     .padding(.horizontal, 16).padding(.vertical, 12)
-                    .background(.regularMaterial, in: Capsule())
-                    .shadow(radius: 6)
+                    .background(AppTheme.glassFill, in: Capsule())
+                    .overlay(Capsule().stroke(AppTheme.glassBorder, lineWidth: 1))
+                    .shadow(color: Color(hex: "9AA8BC").opacity(0.25), radius: 8, x: 0, y: 4)
                     .padding(.bottom, relayActive ? 108 : 24)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .animation(.spring(response: 0.3), value: toastMessage)
@@ -65,7 +67,7 @@ struct SignInRootView: View {
             }
             .navigationTitle("签到")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(AppTheme.bg, for: .navigationBar)
+            .toolbarBackground(AppTheme.bgTop.opacity(0.9), for: .navigationBar)
             .toolbar(.hidden, for: .navigationBar)
             .onChange(of: scenePhase) { phase in
                 if phase == .active { store.ensureToday() }
@@ -104,12 +106,12 @@ struct SignInRootView: View {
                 SignInSettingsView(store: store)
             } label: {
                 ZStack {
-                    Circle().fill(AppTheme.card)
+                    Circle().fill(Color.white.opacity(0.85))
                     Image(systemName: "person.fill").font(.system(size: 16))
                         .foregroundColor(AppTheme.ink2)
                 }
                 .frame(width: 38, height: 38)
-                .overlay(Circle().stroke(AppTheme.stroke, lineWidth: 1))
+                .overlay(Circle().stroke(AppTheme.glassBorder, lineWidth: 1))
             }
             .buttonStyle(.plain)
         }
@@ -169,9 +171,9 @@ struct SignInRootView: View {
         .padding(16)
         .background(
             RoundedRectangle(cornerRadius: AppTheme.radius)
-                .fill(finished ? AppTheme.doneCard : AppTheme.card)
-                .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
-                .shadow(color: AppTheme.stroke.opacity(0.5), radius: 6, x: 0, y: 2)
+                .fill(finished ? AppTheme.doneCard : AppTheme.glassFill)
+                .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.glassBorder, lineWidth: 1.2))
+                .shadow(color: Color(hex: "9AA8BC").opacity(0.22), radius: 10, x: 0, y: 5)
         )
     }
 
@@ -187,8 +189,8 @@ struct SignInRootView: View {
                         Text("分享").font(.caption2.weight(.semibold))
                             .foregroundColor(AppTheme.ink)
                             .padding(.horizontal, 12).padding(.vertical, 7)
-                            .background(AppTheme.card, in: Capsule())
-                            .overlay(Capsule().stroke(AppTheme.stroke, lineWidth: 1))
+                            .background(AppTheme.glassFill, in: Capsule())
+                            .overlay(Capsule().stroke(AppTheme.glassBorder, lineWidth: 1))
                     }
                 }
                 // + 添加 App
@@ -199,8 +201,8 @@ struct SignInRootView: View {
                     }
                     .foregroundColor(AppTheme.ink)
                     .padding(.horizontal, 12).padding(.vertical, 7)
-                    .background(AppTheme.card, in: Capsule())
-                    .overlay(Capsule().stroke(AppTheme.stroke, lineWidth: 1))
+                    .background(AppTheme.glassFill, in: Capsule())
+                    .overlay(Capsule().stroke(AppTheme.glassBorder, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
             }
@@ -293,9 +295,9 @@ struct SignInRootView: View {
 
     private var cardBackground: some View {
         RoundedRectangle(cornerRadius: AppTheme.radius)
-            .fill(AppTheme.card)
-            .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
-            .shadow(color: AppTheme.stroke.opacity(0.45), radius: 4, x: 0, y: 2)
+            .fill(AppTheme.glassFill)
+            .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.glassBorder, lineWidth: 1.2))
+            .shadow(color: Color(hex: "9AA8BC").opacity(0.2), radius: 8, x: 0, y: 4)
     }
 
     // MARK: 接力浮层
@@ -337,9 +339,9 @@ struct SignInRootView: View {
             }
         }
         .padding(14)
-        .background(AppTheme.card, in: RoundedRectangle(cornerRadius: AppTheme.radius))
-        .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
-        .shadow(radius: 8)
+        .background(AppTheme.glassFill, in: RoundedRectangle(cornerRadius: AppTheme.radius))
+        .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.glassBorder, lineWidth: 1.2))
+        .shadow(color: Color(hex: "9AA8BC").opacity(0.3), radius: 12, x: 0, y: 6)
         .padding(.horizontal, 16)
     }
 

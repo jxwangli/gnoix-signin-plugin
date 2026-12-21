@@ -2,13 +2,14 @@ import Foundation
 import SwiftUI
 import GnoixPluginKit
 
-/// 卡片统一底色（固定浅色，不随宿主深色模式变化）
+/// 卡片统一底色（液态玻璃：半透明渐变 + 高光描边，不随宿主深色模式变化）
 private struct SignCardStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(14)
-            .background(AppTheme.card, in: RoundedRectangle(cornerRadius: AppTheme.radius))
-            .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
+            .background(AppTheme.glassFill, in: RoundedRectangle(cornerRadius: AppTheme.radius))
+            .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.glassBorder, lineWidth: 1.2))
+            .shadow(color: Color(hex: "9AA8BC").opacity(0.2), radius: 8, x: 0, y: 4)
     }
 }
 
@@ -35,7 +36,7 @@ struct SignInSettingsView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 28)
             }
-            .background(AppTheme.bg.ignoresSafeArea())
+            .background(GlassBackground())
             .navigationTitle("签到提醒")
             .navigationBarTitleDisplayMode(.inline)
             .tint(AppTheme.accent)
@@ -95,7 +96,7 @@ struct SignInSettingsView: View {
             HStack {
                 Text("当前版本").foregroundColor(AppTheme.ink)
                 Spacer()
-                Text("v1.1.41").font(.title3.weight(.bold)).foregroundColor(AppTheme.accent)
+                Text("v1.1.42").font(.title3.weight(.bold)).foregroundColor(AppTheme.accent)
             }
             Divider().background(AppTheme.stroke)
             Text("只送到签到门口，不碰账号密码，不做代签。")
@@ -137,9 +138,9 @@ struct SignInSettingsView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 9)
-        .background(active ? AppTheme.accentSoft : AppTheme.card, in: RoundedRectangle(cornerRadius: 12))
+        .background(active ? AppTheme.accentSoft : AppTheme.glassFill, in: RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12)
-            .stroke(active ? AppTheme.accent : AppTheme.stroke, lineWidth: active ? 1.5 : 1))
+            .stroke(active ? AppTheme.accent : AppTheme.glassBorder, lineWidth: active ? 1.5 : 1))
         .foregroundColor(active ? AppTheme.accent : AppTheme.ink)
         .onTapGesture {
             var cal = Calendar.current.dateComponents([.year, .month, .day], from: Date())
@@ -162,7 +163,7 @@ struct SignInSettingsView: View {
             DispatchQueue.main.async {
                 switch result {
                 case .success(let latest):
-                    let current = "1.1.41"
+                    let current = "1.1.42"
                     if isNewer(latest, than: current) {
                         updateResult = "当前 v\(current) · 发现新版本 v\(latest)，请到插件管理更新"
                     } else {

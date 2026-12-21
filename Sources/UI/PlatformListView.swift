@@ -30,7 +30,7 @@ struct PlatformListView: View {
             }
             .padding(16)
         }
-        .background(AppTheme.bg.ignoresSafeArea())
+        .background(GlassBackground())
         .sheet(isPresented: $showManage) {
             PlatformManageView(store: store)
         }
@@ -58,7 +58,8 @@ struct PlatformListView: View {
                 }
                 .foregroundColor(AppTheme.accent)
                 .padding(.horizontal, 10).padding(.vertical, 5)
-                .background(AppTheme.accentSoft, in: Capsule())
+                .background(AppTheme.glassFill, in: Capsule())
+                .overlay(Capsule().stroke(AppTheme.glassBorder, lineWidth: 1))
             }
             Text("点平台可加入或移出「我的签到」；加入后到「签到」页一键直达签到入口。点「管理」可编辑跳转链接、添加或删除自定义平台。")
 
@@ -112,9 +113,10 @@ struct PlatformListView: View {
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
         .background(
-            RoundedRectangle(cornerRadius: 13)
-                .fill(selected ? AppTheme.doneCard : AppTheme.card)
-                .overlay(RoundedRectangle(cornerRadius: 13).stroke(AppTheme.stroke, lineWidth: 1))
+            RoundedRectangle(cornerRadius: 15)
+                .fill(selected ? AppTheme.doneCard : AppTheme.glassFill)
+                .overlay(RoundedRectangle(cornerRadius: 15).stroke(AppTheme.glassBorder, lineWidth: 1.2))
+                .shadow(color: Color(hex: "9AA8BC").opacity(0.18), radius: 6, x: 0, y: 3)
         )
         .contentShape(Rectangle())
         .onTapGesture { store.toggleSelect(p.id) }
@@ -123,8 +125,8 @@ struct PlatformListView: View {
 
     private var cardBackground: some View {
         RoundedRectangle(cornerRadius: AppTheme.radius)
-            .fill(AppTheme.card)
-            .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.stroke, lineWidth: 1))
-            .shadow(color: AppTheme.stroke.opacity(0.45), radius: 4, x: 0, y: 2)
+            .fill(AppTheme.glassFill)
+            .overlay(RoundedRectangle(cornerRadius: AppTheme.radius).stroke(AppTheme.glassBorder, lineWidth: 1.2))
+            .shadow(color: Color(hex: "9AA8BC").opacity(0.2), radius: 8, x: 0, y: 4)
     }
 }
