@@ -57,3 +57,7 @@ targets:
         Release:
           <<: *base_settings
           SWIFT_OPTIMIZATION_LEVEL: "-O"
+          # v1.1.44 瘦身：剥离非全局符号，二进制内嵌符号表约1MB→大幅缩小。
+          # 保留全局符号，宿主经 export trie 查符号不受影响。
+          STRIP_INSTALLED_PRODUCT: YES
+          STRIP_STYLE: non-global
