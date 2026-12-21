@@ -20,11 +20,11 @@ targets:
     type: framework
     platform: iOS
     sources:
+      # v1.1.43 瘦身：只打包一次。图标 png 作为资源平铺到 bundle 根目录，
+      # 供 UIImage(named:) 从根查找；不再用 type:folder 重复打一份 Icons/ 子目录。
       - path: ../Sources
         excludes:
           - ../Sources/Resources/Icons
-      - path: ../Sources/Resources/Icons
-        type: folder
     dependencies:
       # 链接宿主 SDK（embed:false → 复用宿主已加载的单例）
       - framework: frameworks/GnoixPluginKit.framework
